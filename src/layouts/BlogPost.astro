@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Font, Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
@@ -15,6 +15,7 @@ const { title, description, pubDate, updatedDate, heroImage, id } = Astro.props;
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} image={heroImage} />
+		<Font cssVariable="--font-source-serif" preload />
 	</head>
 	<body>
 		<Header />

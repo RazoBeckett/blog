@@ -1,2 +1,5 @@
 https://blog-4wn.pages.dev/*
   X-Robots-Tag: noindex
+
+/_astro/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
