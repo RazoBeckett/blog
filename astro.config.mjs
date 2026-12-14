@@ -27,15 +27,30 @@ export default defineConfig({
 		},
 		{
 			provider: fontProviders.local(),
-			name: 'Source Serif 4',
-			cssVariable: '--font-source-serif',
+			name: 'Libron',
+			cssVariable: '--font-libron',
 			fallbacks: ['Georgia', 'serif'],
 			options: {
 				variants: [
 					{
-						src: ['./src/assets/fonts/source-serif-4-vf-latin.woff2'],
-						weight: '200 900',
+						src: ['./src/assets/fonts/libron-regular.woff2'],
+						weight: '400',
 						style: 'normal',
+					},
+					{
+						src: ['./src/assets/fonts/libron-bold.woff2'],
+						weight: '700',
+						style: 'normal',
+					},
+					{
+						src: ['./src/assets/fonts/libron-italic.woff2'],
+						weight: '400',
+						style: 'italic',
+					},
+					{
+						src: ['./src/assets/fonts/libron-bold-italic.woff2'],
+						weight: '700',
+						style: 'italic',
 					},
 				],
 			},

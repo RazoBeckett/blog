@@ -19,7 +19,7 @@
   --color-code-bg: var(--site-color-code-bg);
   --color-code-text: var(--site-color-code-text);
   --font-display: var(--font-tsanger);
-  --font-prose: var(--font-source-serif);
+  --font-prose: var(--font-libron);
   --font-mono: "SF Mono", "Fira Code", monospace;
   --shadow-card: 0 0 0 1px var(--site-color-border);
   --shadow-card-hover: 0 0 0 1px var(--site-color-accent);

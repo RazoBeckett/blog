@@ -15,7 +15,7 @@ const { title, description, pubDate, updatedDate, heroImage, id } = Astro.props;
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} image={heroImage} />
-		<Font cssVariable="--font-source-serif" preload />
+		<Font cssVariable="--font-libron" preload={[{ weight: 400, style: 'normal' }]} />
 	</head>
 	<body>
 		<Header />
