@@ -1,0 +1,97 @@
+---
+const tools = [
+	{ name: 'OpenCode', tokens: '5.69B', pct: 77.1, detail: '1,789 sessions · 11,486 bash calls · upgraded 62 times' },
+	{ name: 'Codex', tokens: '1.67B', pct: 22.6, detail: '242 threads · 42.9h of turns · marathon builds' },
+	{ name: 'Claude Code', tokens: '—', pct: 0.2, detail: '371 prompts in Apr, faded to 4 by Dec' },
+	{ name: 'Antigravity', tokens: '—', pct: 0.1, detail: '198 conversations · 18,683 steps in Dec alone' },
+];
+---
+
+<figure class="y26-card my-10 p-6 max-[720px]:p-4" data-y26-tokens>
+	<div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+		<div>
+			<div class="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">Local agent logs · 2026</div>
+			<div class="font-display text-[22px] font-bold tracking-[-0.02em] text-text-primary">7.38 billion tokens, mostly rereading the book</div>
+		</div>
+		<div class="y26-seg" role="group" aria-label="Token view">
+			<button type="button" data-tk-mode="cache" data-active="true" class="y26-seg-btn">Cache split</button>
+			<button type="button" data-tk-mode="tools" data-active="false" class="y26-seg-btn">By tool</button>
+		</div>
+	</div>
+
+	<div data-tk-panel="cache">
+		<div class="mb-2 flex justify-between font-mono text-[11px] text-text-tertiary">
+			<span>Cached reads: 6.92B (93.8%)</span>
+			<span>Fresh tokens: 0.46B (6.2%)</span>
+		</div>
+		<div class="flex h-11 w-full overflow-hidden rounded-[2px] border border-border-strong">
+			<div class="y26-dither-read flex items-center px-3 font-mono text-[12px] font-bold tabular-nums" style="width: 93.8%">93.8%</div>
+			<div class="y26-dither-fresh border-l border-border-strong" style="width: 6.2%" title="6.2% fresh input, output, and reasoning tokens"></div>
+		</div>
+		<p class="mt-3 mb-4 font-prose text-[15px] leading-[1.5] text-text-secondary">
+			Like writing one sentence of a novel and rereading the entire book before typing the next line.
+		</p>
+		<div class="grid grid-cols-3 gap-2.5 max-[560px]:grid-cols-1">
+			<div class="y26-kpi-box">
+				<div class="font-display text-[24px] font-bold leading-none text-text-primary tabular-nums">200</div>
+				<div class="mt-1 font-mono text-[10px] uppercase tracking-[0.06em] text-text-tertiary">Context compactions</div>
+			</div>
+			<div class="y26-kpi-box">
+				<div class="font-display text-[24px] font-bold leading-none text-text-primary tabular-nums">72%</div>
+				<div class="mt-1 font-mono text-[10px] uppercase tracking-[0.06em] text-text-tertiary">Of 271 T3 threads in Dec</div>
+			</div>
+			<div class="y26-kpi-box">
+				<div class="font-display text-[24px] font-bold leading-none text-text-primary tabular-nums">63</div>
+				<div class="mt-1 font-mono text-[10px] uppercase tracking-[0.06em] text-text-tertiary">PRs shipped via T3 Code</div>
+			</div>
+		</div>
+	</div>
+
+	<div data-tk-panel="tools" hidden>
+		<div class="space-y-2.5">
+			{tools.map((t) => (
+				<div class="y26-kpi-box px-4 py-3">
+					<div class="mb-2 flex items-baseline justify-between gap-2">
+						<div class="font-display text-[16px] font-bold text-text-primary">{t.name}</div>
+						<div class="font-mono text-[12px] text-text-secondary tabular-nums">{t.tokens}</div>
+					</div>
+					<div class="y26-dither-meter mb-2 h-2.5">
+						<div class="y26-dither-fill y26-tool-fill" style={`width: ${Math.max(t.pct, 2)}%`}></div>
+					</div>
+					<div class="font-mono text-[11px] text-text-tertiary">{t.detail}</div>
+				</div>
+			))}
+		</div>
+	</div>
+
+	<script is:inline>
+		function initTokens() {
+			document.querySelectorAll('[data-y26-tokens]').forEach((root) => {
+				if (root.dataset.bound === 'true') return;
+				root.dataset.bound = 'true';
+				const btns = root.querySelectorAll('[data-tk-mode]');
+				const panels = root.querySelectorAll('[data-tk-panel]');
+				btns.forEach((b) => {
+					b.addEventListener('click', () => {
+						const mode = b.dataset.tkMode;
+						btns.forEach((x) => (x.dataset.active = String(x === b)));
+						panels.forEach((p) => {
+							p.hidden = p.dataset.tkPanel !== mode;
+						});
+					});
+				});
+			});
+		}
+		initTokens();
+		document.addEventListener('astro:page-load', initTokens);
+	</script>
+</figure>
+
+<style>
+	@import './dither.css';
+	.y26-tool-fill {
+		color: var(--site-color-accent);
+		background-color: color-mix(in srgb, var(--site-color-accent) 26%, transparent);
+		border-right: 2px solid var(--site-color-text-primary);
+	}
+</style>

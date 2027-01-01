@@ -1,0 +1,326 @@
+---
+import { bootHours2026 } from './data';
+
+const maxBoots = Math.max(...bootHours2026);
+const cx = 170;
+const cy = 170;
+const innerR = 46;
+const maxOuterR = 132;
+
+const routine = [
+	'Late night wrap-up',
+	'Rare 1 AM reboot',
+	'Rare 2 AM reboot',
+	'Asleep · 0 boots',
+	'Asleep · 0 boots',
+	'Asleep · 0 boots all year',
+	'Early outlier',
+	'Early outlier',
+	'Wake up · bath · tea',
+	'YouTube + morning prompts',
+	'Morning peak (50 boots)',
+	'Browser & agents',
+	'Pre-lunch',
+	'Lunch & nap dip',
+	'Post-lunch nap',
+	'Nap tail (7 boots)',
+	'Waking back up',
+	'5 PM tea peak (63 boots)',
+	'Evening agent session',
+	'Evening wrap',
+	'Dinner',
+	'Relaxing + replies',
+	'YouTube wind-down',
+	'11 PM bed',
+];
+
+function polar(r: number, angleDeg: number) {
+	const rad = ((angleDeg - 90) * Math.PI) / 180;
+	return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+const wedges = bootHours2026.map((count, hour) => {
+	const startA = hour * 15 + 1.2;
+	const endA = (hour + 1) * 15 - 1.2;
+	const outerR = count === 0 ? innerR + 8 : innerR + 12 + (count / maxBoots) * (maxOuterR - innerR - 12);
+	const [x1, y1] = polar(innerR, startA);
+	const [x2, y2] = polar(outerR, startA);
+	const [x3, y3] = polar(outerR, endA);
+	const [x4, y4] = polar(innerR, endA);
+	const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)} A ${outerR.toFixed(1)} ${outerR.toFixed(1)} 0 0 1 ${x3.toFixed(1)} ${y3.toFixed(1)} L ${x4.toFixed(1)} ${y4.toFixed(1)} A ${innerR} ${innerR} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)} Z`;
+	const label = `${String(hour).padStart(2, '0')}:00`;
+	const group = hour >= 3 && hour <= 5 ? 'sleep' : hour === 17 ? 'peak' : hour >= 8 && hour <= 12 ? 'morning' : hour >= 13 && hour <= 15 ? 'nap' : 'other';
+	return { hour, label, count, d, note: routine[hour], group };
+});
+
+const ticks = [
+	{ text: '00', angle: 0 },
+	{ text: '06', angle: 90 },
+	{ text: '12', angle: 180 },
+	{ text: '18', angle: 270 },
+].map((t) => {
+	const [x, y] = polar(maxOuterR + 18, t.angle);
+	return { ...t, x: x.toFixed(1), y: y.toFixed(1) };
+});
+---
+
+<figure class="y26-card my-10 p-6 max-[720px]:p-4" data-y26-clock>
+	<div class="grid grid-cols-[1fr_250px] items-center gap-6 max-[680px]:grid-cols-1">
+		<div class="relative mx-auto w-full max-w-[340px]">
+			<svg viewBox="0 0 340 340" class="block h-auto w-full" role="img" aria-label="24-hour dithered clock showing boot counts per hour across 2026">
+				<defs>
+					<pattern id="y26-clk-accent" width="4" height="4" patternUnits="userSpaceOnUse">
+						<rect width="4" height="4" class="y26-pat-soft" />
+						<rect x="0" y="0" width="1.6" height="1.6" class="y26-pat-ink" />
+						<rect x="2" y="2" width="1.4" height="1.4" class="y26-pat-ink" opacity="0.55" />
+					</pattern>
+					<pattern id="y26-clk-nap" width="4" height="4" patternUnits="userSpaceOnUse">
+						<rect width="4" height="4" class="y26-pat-nap-bg" />
+						<rect x="0" y="0" width="1.8" height="1.8" class="y26-pat-nap-fg" />
+					</pattern>
+				</defs>
+				<circle cx={cx} cy={cy} r={maxOuterR} class="y26-ring" stroke-dasharray="2 3" />
+				<circle cx={cx} cy={cy} r={innerR + 43} class="y26-ring" stroke-dasharray="2 4" />
+				<circle cx={cx} cy={cy} r={innerR} class="y26-ring" />
+				{wedges.map((w) => (
+					<path
+						d={w.d}
+						tabindex="0"
+						class="y26-wedge"
+						data-group={w.group}
+						data-zero={w.count === 0 ? 'true' : 'false'}
+						data-label={w.label}
+						data-count={w.count}
+						data-note={w.note}
+						aria-label={`${w.label}: ${w.count} boots. ${w.note}`}
+					/>
+				))}
+				{ticks.map((t) => (
+					<text x={t.x} y={t.y} text-anchor="middle" dominant-baseline="middle" class="y26-tick">{t.text}</text>
+				))}
+			</svg>
+			<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+				<div class="y26-center-num" data-clock-num>63</div>
+				<div class="y26-center-lbl" data-clock-lbl>17:00 peak</div>
+			</div>
+		</div>
+
+		<div>
+			<div class="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">394 boots · 24h polar</div>
+			<div class="mt-1 font-display text-[22px] font-bold leading-[1.2] tracking-[-0.02em] text-text-primary">My exact daily loop, drawn by the kernel</div>
+			<p class="mt-3 mb-4 h-[3em] overflow-hidden font-prose text-[15px] leading-[1.5] text-text-secondary" data-clock-note>
+				5 PM peak: 63 boots. Hover a wedge or pick a filter.
+			</p>
+			<div class="flex flex-wrap gap-1.5">
+				<button type="button" data-clock-filter="all" data-active="true" class="y26-filter">All 24h</button>
+				<button type="button" data-clock-filter="morning" data-active="false" class="y26-filter">Morning (8-12)</button>
+				<button type="button" data-clock-filter="nap" data-active="false" class="y26-filter">Nap dip (13-15)</button>
+				<button type="button" data-clock-filter="peak" data-active="false" class="y26-filter">5 PM peak</button>
+				<button type="button" data-clock-filter="sleep" data-active="false" class="y26-filter">03-05 AM (0)</button>
+			</div>
+		</div>
+	</div>
+
+	<script is:inline>
+		(() => {
+			if (window.__y26ClockBound) {
+				window.__y26InitClock?.();
+				return;
+			}
+			window.__y26ClockBound = true;
+
+			const loadTorph = () => {
+				if (!window.__y26TorphPromise) {
+					window.__y26TorphPromise = import('https://cdn.jsdelivr.net/npm/torph@0.2.0/+esm').catch(() => null);
+				}
+				return window.__y26TorphPromise;
+			};
+
+			function initClock() {
+				document.querySelectorAll('[data-y26-clock]').forEach((root) => {
+					if (root.dataset.bound === 'true') return;
+					root.dataset.bound = 'true';
+					const wedges = root.querySelectorAll('.y26-wedge');
+					const numEl = root.querySelector('[data-clock-num]');
+					const lblEl = root.querySelector('[data-clock-lbl]');
+					const noteEl = root.querySelector('[data-clock-note]');
+					const filters = root.querySelectorAll('[data-clock-filter]');
+					if (!numEl || !lblEl || !noteEl) return;
+
+					let numMorph = null;
+					let lblMorph = null;
+					let currentNum = numEl.textContent?.trim() || '63';
+					let currentLbl = lblEl.textContent?.trim() || '17:00 peak';
+
+					loadTorph().then((mod) => {
+						if (!mod?.TextMorph) return;
+						numMorph = new mod.TextMorph({
+							element: numEl,
+							duration: 380,
+							ease: 'cubic-bezier(0.19, 1, 0.22, 1)',
+						});
+						lblMorph = new mod.TextMorph({
+							element: lblEl,
+							duration: 300,
+							ease: 'cubic-bezier(0.19, 1, 0.22, 1)',
+						});
+					});
+
+					const setCenter = (num, lbl) => {
+						if (num !== currentNum) {
+							currentNum = num;
+							if (numMorph) numMorph.update(num);
+							else numEl.textContent = num;
+						}
+						if (lbl !== currentLbl) {
+							currentLbl = lbl;
+							if (lblMorph) lblMorph.update(lbl);
+							else lblEl.textContent = lbl;
+						}
+					};
+
+					const summary = {
+						all: ['394', 'total boots', 'Spikes at 10 AM (50) and 5 PM (63). Zero from 3-5 AM.'],
+						morning: ['162', '08:00-12:00', 'Wake up, tea, YouTube, prompts. Peaks at 10 AM (50).'],
+						nap: ['30', '13:00-15:00', 'The post-lunch nap crater between both peaks.'],
+						peak: ['63', '17:00 peak', 'Tallest bar of the day. Tea, desk, browser, agents.'],
+						sleep: ['0', '03:00-05:00', 'Zero boots between 3 AM and 5:59 AM all year.'],
+					};
+
+					const showWedge = (w) => {
+						setCenter(w.dataset.count || '0', `${w.dataset.label} boots`);
+						noteEl.textContent = `${w.dataset.label}: ${w.dataset.count} boots in 2026. ${w.dataset.note}.`;
+					};
+
+					filters.forEach((btn) => {
+						btn.addEventListener('click', () => {
+							const f = btn.dataset.clockFilter;
+							root.dataset.filter = f;
+							filters.forEach((b) => (b.dataset.active = String(b === btn)));
+							const s = summary[f];
+							if (s) {
+								setCenter(s[0], s[1]);
+								noteEl.textContent = s[2];
+							}
+						});
+					});
+
+					wedges.forEach((w) => {
+						w.addEventListener('mouseenter', () => showWedge(w));
+						w.addEventListener('focus', () => showWedge(w));
+						w.addEventListener('click', () => showWedge(w));
+					});
+				});
+			}
+
+			window.__y26InitClock = initClock;
+			initClock();
+			document.addEventListener('astro:page-load', initClock);
+		})();
+	</script>
+</figure>
+
+<style>
+	@import './dither.css';
+	.y26-pat-soft {
+		fill: color-mix(in srgb, var(--site-color-accent) 22%, var(--site-color-surface));
+	}
+	.y26-pat-ink {
+		fill: var(--site-color-accent);
+	}
+	.y26-pat-nap-bg {
+		fill: color-mix(in srgb, #9e6b24 22%, var(--site-color-surface));
+	}
+	.y26-pat-nap-fg {
+		fill: #9e6b24;
+	}
+	:global([data-theme='dark']) .y26-pat-nap-bg {
+		fill: color-mix(in srgb, #d1bc8c 20%, var(--site-color-surface));
+	}
+	:global([data-theme='dark']) .y26-pat-nap-fg {
+		fill: #d1bc8c;
+	}
+	.y26-ring {
+		fill: none;
+		stroke: var(--site-color-border-strong);
+		stroke-width: 1;
+	}
+	.y26-wedge {
+		fill: url(#y26-clk-accent);
+		stroke: var(--site-color-accent);
+		stroke-width: 0.7;
+		cursor: pointer;
+		transition: opacity 150ms ease, fill 150ms ease;
+	}
+	.y26-wedge[data-zero='true'] {
+		fill: transparent;
+		stroke: var(--site-color-border-strong);
+		stroke-dasharray: 2 2;
+	}
+	.y26-wedge[data-group='peak'] {
+		fill: var(--site-color-accent);
+		stroke: var(--site-color-text-primary);
+		stroke-width: 1;
+	}
+	.y26-wedge[data-group='nap'] {
+		fill: url(#y26-clk-nap);
+		stroke: #9e6b24;
+	}
+	:global([data-theme='dark']) .y26-wedge[data-group='nap'] {
+		stroke: #d1bc8c;
+	}
+	.y26-wedge:hover,
+	.y26-wedge:focus-visible {
+		fill: var(--site-color-text-primary);
+		stroke: var(--site-color-text-primary);
+		outline: none;
+	}
+	.y26-tick {
+		fill: var(--site-color-text-tertiary);
+		font-family: var(--font-mono);
+		font-size: 10px;
+	}
+	.y26-center-num {
+		color: var(--site-color-text-primary);
+		font-family: var(--font-display);
+		font-size: clamp(24px, 7.5vw, 30px);
+		font-weight: 700;
+		line-height: 1.05;
+		font-variant-numeric: tabular-nums;
+	}
+	.y26-center-lbl {
+		margin-top: 3px;
+		color: var(--site-color-text-tertiary);
+		font-family: var(--font-mono);
+		font-size: 9.5px;
+		line-height: 1.2;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+	.y26-filter {
+		cursor: pointer;
+		border: 1px solid var(--site-color-border-strong);
+		border-radius: 2px;
+		padding: 4px 9px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		color: var(--site-color-text-secondary);
+		background: var(--site-color-surface);
+		transition: all 140ms ease;
+	}
+	.y26-filter:hover {
+		border-color: var(--site-color-text-primary);
+		color: var(--site-color-text-primary);
+	}
+	.y26-filter[data-active='true'] {
+		background: var(--site-color-text-primary);
+		color: var(--site-color-bg);
+		border-color: var(--site-color-text-primary);
+	}
+	[data-y26-clock][data-filter='morning'] .y26-wedge:not([data-group='morning']),
+	[data-y26-clock][data-filter='nap'] .y26-wedge:not([data-group='nap']),
+	[data-y26-clock][data-filter='peak'] .y26-wedge:not([data-group='peak']),
+	[data-y26-clock][data-filter='sleep'] .y26-wedge:not([data-group='sleep']) {
+		opacity: 0.16;
+	}
+</style>

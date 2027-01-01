@@ -1,0 +1,341 @@
+---
+import { days2026, dayNotes } from './data';
+
+const firstDate = new Date(`${days2026[0][0]}T00:00:00Z`);
+const startOffset = (firstDate.getUTCDay() + 6) % 7;
+
+type Cell = {
+	date: string;
+	hours: number;
+	boots: number;
+	crashes: number;
+	col: number;
+	row: number;
+	level: number;
+	note: string;
+};
+
+const cells: Cell[] = days2026.map(([date, hours, boots, crashes], idx) => {
+	const slot = idx + startOffset;
+	const col = Math.floor(slot / 7);
+	const row = slot % 7;
+	let level = 0;
+	if (hours > 0) level = 1;
+	if (hours >= 8) level = 2;
+	if (hours >= 14) level = 3;
+	if (hours >= 20) level = 4;
+	return { date, hours, boots, crashes, col, row, level, note: dayNotes[date] ?? '' };
+});
+
+const monthStarts = [
+	['Jan', 0],
+	['Feb', 4],
+	['Mar', 8],
+	['Apr', 13],
+	['May', 17],
+	['Jun', 22],
+	['Jul', 26],
+	['Aug', 30],
+	['Sep', 35],
+	['Oct', 39],
+	['Nov', 43],
+	['Dec', 48],
+] as const;
+
+const totalHours = Math.round(days2026.reduce((sum, d) => sum + d[1], 0));
+const totalBoots = days2026.reduce((sum, d) => sum + d[2], 0);
+const totalCrashes = days2026.reduce((sum, d) => sum + d[3], 0);
+const daysOff = days2026.filter((d) => d[1] === 0).length;
+const weeks = Math.ceil((days2026.length + startOffset) / 7);
+const cellSize = 11;
+const gap = 3;
+const step = cellSize + gap;
+const svgW = weeks * step + 28;
+const svgH = 7 * step + 26;
+---
+
+<figure class="y26-card my-10 p-6 max-[720px]:p-4" data-y26-heatmap>
+	<div class="mb-5 flex flex-wrap items-start justify-between gap-4">
+		<div>
+			<div class="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">wtmp boot record · 365 days</div>
+			<div class="font-display text-[22px] font-bold tracking-[-0.02em] text-text-primary">217 days powered on in 2026</div>
+		</div>
+		<div class="y26-seg" role="group" aria-label="Heatmap view">
+			<button type="button" data-hm-mode="uptime" data-active="true" class="y26-seg-btn">Uptime</button>
+			<button type="button" data-hm-mode="crashes" data-active="false" class="y26-seg-btn">Crashes</button>
+			<button type="button" data-hm-mode="notes" data-active="false" class="y26-seg-btn">Milestones</button>
+		</div>
+	</div>
+
+	<div class="mb-5 grid grid-cols-4 gap-2.5 max-[560px]:grid-cols-2">
+		<div class="y26-kpi-box">
+			<div class="font-display text-[24px] font-bold leading-none text-text-primary tabular-nums">{totalHours.toLocaleString()}h</div>
+			<div class="mt-1 font-mono text-[10px] uppercase tracking-[0.06em] text-text-tertiary">Powered on</div>
+		</div>
+		<div class="y26-kpi-box">
+			<div class="font-display text-[24px] font-bold leading-none text-text-primary tabular-nums">{daysOff}</div>
+			<div class="mt-1 font-mono text-[10px] uppercase tracking-[0.06em] text-text-tertiary">Days off</div>
+		</div>
+		<div class="y26-kpi-box">
+			<div class="font-display text-[24px] font-bold leading-none text-text-primary tabular-nums">{totalBoots}</div>
+			<div class="mt-1 font-mono text-[10px] uppercase tracking-[0.06em] text-text-tertiary">Boots</div>
+		</div>
+		<div class="y26-kpi-box">
+			<div class="y26-crash-num font-display text-[24px] font-bold leading-none tabular-nums">{totalCrashes}</div>
+			<div class="mt-1 font-mono text-[10px] uppercase tracking-[0.06em] text-text-tertiary">Crashes</div>
+		</div>
+	</div>
+
+	<div class="relative overflow-x-auto pb-1">
+		<svg viewBox={`0 0 ${svgW} ${svgH}`} class="block h-auto min-w-[680px] w-full" role="img" aria-label="365-day 2026 dithered laptop uptime heatmap">
+			<defs>
+				<pattern id="y26-hm-p1" width="4" height="4" patternUnits="userSpaceOnUse">
+					<rect width="4" height="4" class="y26-pat-bg" />
+					<rect x="0" y="0" width="1.4" height="1.4" class="y26-pat-fg" />
+				</pattern>
+				<pattern id="y26-hm-p2" width="4" height="4" patternUnits="userSpaceOnUse">
+					<rect width="4" height="4" class="y26-pat-bg-2" />
+					<rect x="0" y="0" width="2" height="2" class="y26-pat-fg" />
+					<rect x="2" y="2" width="2" height="2" class="y26-pat-fg" opacity="0.55" />
+				</pattern>
+				<pattern id="y26-hm-p3" width="3" height="3" patternUnits="userSpaceOnUse">
+					<rect width="3" height="3" class="y26-pat-fg" opacity="0.72" />
+					<rect x="1" y="1" width="1" height="1" class="y26-pat-bg" />
+				</pattern>
+			</defs>
+
+			{monthStarts.map(([label, col]) => (
+				<text x={24 + col * step} y="11" class="y26-axis" font-size="9">{label}</text>
+			))}
+			<text x="0" y={18 + 0 * step + 9} class="y26-axis" font-size="8.5">M</text>
+			<text x="0" y={18 + 2 * step + 9} class="y26-axis" font-size="8.5">W</text>
+			<text x="0" y={18 + 4 * step + 9} class="y26-axis" font-size="8.5">F</text>
+			<text x="0" y={18 + 6 * step + 9} class="y26-axis" font-size="8.5">S</text>
+
+			{cells.map((cell) => (
+				<rect
+					x={24 + cell.col * step}
+					y={18 + cell.row * step}
+					width={cellSize}
+					height={cellSize}
+					rx="0"
+					tabindex="0"
+					class="y26-cell"
+					data-level={cell.level}
+					data-date={cell.date}
+					data-hours={cell.hours}
+					data-boots={cell.boots}
+					data-crashes={cell.crashes}
+					data-note={cell.note}
+					aria-label={`${cell.date}: ${cell.hours} hours, ${cell.boots} boots${cell.crashes ? `, ${cell.crashes} crash` : ''}${cell.note ? `. ${cell.note}` : ''}`}
+				/>
+			))}
+		</svg>
+	</div>
+
+	<div class="y26-readout-bar flex flex-wrap items-center justify-between gap-3">
+		<div class="min-h-[20px] flex-1 min-w-[260px] font-mono text-[12px] text-text-secondary" data-hm-readout>
+			Hover or focus any pixel to inspect uptime, boots, crashes, and milestones.
+		</div>
+		<div class="flex items-center gap-1.5 font-mono text-[10px] text-text-tertiary">
+			<span>0h</span>
+			<span class="y26-swatch" data-level="0"></span>
+			<span class="y26-swatch" data-level="1"></span>
+			<span class="y26-swatch" data-level="2"></span>
+			<span class="y26-swatch" data-level="3"></span>
+			<span class="y26-swatch" data-level="4"></span>
+			<span>24h</span>
+		</div>
+	</div>
+
+	<script is:inline>
+		(() => {
+			if (window.__y26HeatmapBound) {
+				window.__y26InitHeatmap?.();
+				return;
+			}
+			window.__y26HeatmapBound = true;
+
+			const loadTorph = () => {
+				if (!window.__y26TorphPromise) {
+					window.__y26TorphPromise = import('https://cdn.jsdelivr.net/npm/torph@0.2.0/+esm').catch(() => null);
+				}
+				return window.__y26TorphPromise;
+			};
+
+			function initHeatmap() {
+				document.querySelectorAll('[data-y26-heatmap]').forEach((root) => {
+					if (root.dataset.bound === 'true') return;
+					root.dataset.bound = 'true';
+					const readout = root.querySelector('[data-hm-readout]');
+					const cells = root.querySelectorAll('.y26-cell');
+					const modeBtns = root.querySelectorAll('[data-hm-mode]');
+					if (!readout) return;
+
+					let readoutMorph = null;
+					let currentReadout = readout.textContent?.trim() || '';
+
+					loadTorph().then((mod) => {
+						if (!mod?.TextMorph) return;
+						readoutMorph = new mod.TextMorph({
+							element: readout,
+							duration: 320,
+							ease: 'cubic-bezier(0.19, 1, 0.22, 1)',
+						});
+					});
+
+					const setReadout = (text) => {
+						if (text === currentReadout) return;
+						currentReadout = text;
+						if (readoutMorph) readoutMorph.update(text);
+						else readout.textContent = text;
+					};
+
+					const setMode = (mode) => {
+						root.dataset.mode = mode;
+						modeBtns.forEach((b) => {
+							b.dataset.active = String(b.dataset.hmMode === mode);
+						});
+						if (mode === 'crashes') {
+							setReadout('Showing the 29 crash days across 2026.');
+						} else if (mode === 'notes') {
+							setReadout('Highlighted pixels mark blog posts, agent installs, and Dec 29.');
+						} else {
+							setReadout('Hover or focus any pixel to inspect uptime, boots, crashes, and milestones.');
+						}
+					};
+
+					const showCell = (el) => {
+						const date = el.dataset.date;
+						const hours = Number(el.dataset.hours);
+						const boots = Number(el.dataset.boots);
+						const crashes = Number(el.dataset.crashes);
+						const note = el.dataset.note;
+						const bits = [`${date}`, `${hours.toFixed(1)}h on`, `${boots} boot${boots === 1 ? '' : 's'}`];
+						if (crashes > 0) bits.push(`${crashes} crash${crashes === 1 ? '' : 'es'}`);
+						if (note) bits.push(note);
+						setReadout(bits.join(' · '));
+					};
+
+					modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.hmMode)));
+					cells.forEach((c) => {
+						c.addEventListener('mouseenter', () => showCell(c));
+						c.addEventListener('focus', () => showCell(c));
+						c.addEventListener('click', () => showCell(c));
+					});
+				});
+			}
+
+			window.__y26InitHeatmap = initHeatmap;
+			initHeatmap();
+			document.addEventListener('astro:page-load', initHeatmap);
+		})();
+	</script>
+</figure>
+
+<style>
+	@import './dither.css';
+	.y26-axis {
+		fill: var(--site-color-text-tertiary);
+		font-family: var(--font-mono);
+	}
+	.y26-pat-bg {
+		fill: var(--site-color-surface);
+	}
+	.y26-pat-bg-2 {
+		fill: color-mix(in srgb, var(--site-color-accent) 18%, var(--site-color-surface));
+	}
+	.y26-pat-fg {
+		fill: var(--site-color-accent);
+	}
+	.y26-crash-num {
+		color: #b84a39;
+	}
+	:global([data-theme='dark']) .y26-crash-num {
+		color: #e06c65;
+	}
+	.y26-cell {
+		cursor: pointer;
+		transition: opacity 150ms ease, stroke 120ms ease;
+		stroke: var(--site-color-border-subtle);
+		stroke-width: 0.7;
+	}
+	.y26-cell:hover,
+	.y26-cell:focus-visible {
+		stroke: var(--site-color-text-primary);
+		stroke-width: 1.6;
+		outline: none;
+	}
+	.y26-cell[data-level='0'] {
+		fill: transparent;
+		stroke-dasharray: 2 2;
+		stroke: var(--site-color-border-strong);
+	}
+	.y26-cell[data-level='1'] {
+		fill: url(#y26-hm-p1);
+	}
+	.y26-cell[data-level='2'] {
+		fill: url(#y26-hm-p2);
+	}
+	.y26-cell[data-level='3'] {
+		fill: url(#y26-hm-p3);
+	}
+	.y26-cell[data-level='4'] {
+		fill: var(--site-color-accent);
+		stroke: var(--site-color-accent);
+	}
+	.y26-swatch {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		border: 1px solid var(--site-color-border);
+	}
+	.y26-swatch[data-level='0'] {
+		border-style: dashed;
+		background: transparent;
+	}
+	.y26-swatch[data-level='1'] {
+		background-image: radial-gradient(var(--site-color-accent) 1px, transparent 1px);
+		background-size: 4px 4px;
+	}
+	.y26-swatch[data-level='2'] {
+		background-image:
+			radial-gradient(var(--site-color-accent) 1.2px, transparent 1.2px),
+			radial-gradient(var(--site-color-accent) 1px, transparent 1px);
+		background-size: 4px 4px;
+		background-position: 0 0, 2px 2px;
+	}
+	.y26-swatch[data-level='3'] {
+		background-color: color-mix(in srgb, var(--site-color-accent) 68%, var(--site-color-surface));
+		background-image: radial-gradient(var(--site-color-surface) 0.8px, transparent 0.8px);
+		background-size: 3px 3px;
+	}
+	.y26-swatch[data-level='4'] {
+		background: var(--site-color-accent);
+		border-color: var(--site-color-accent);
+	}
+	[data-y26-heatmap][data-mode='crashes'] .y26-cell {
+		opacity: 0.2;
+	}
+	[data-y26-heatmap][data-mode='crashes'] .y26-cell:not([data-crashes='0']) {
+		opacity: 1;
+		fill: #b84a39;
+		stroke: #b84a39;
+	}
+	:global([data-theme='dark']) [data-y26-heatmap][data-mode='crashes'] .y26-cell:not([data-crashes='0']) {
+		fill: #e06c65;
+		stroke: #e06c65;
+	}
+	[data-y26-heatmap][data-mode='notes'] .y26-cell {
+		opacity: 0.18;
+	}
+	[data-y26-heatmap][data-mode='notes'] .y26-cell:not([data-note='']) {
+		opacity: 1;
+		fill: #9e6b24;
+		stroke: var(--site-color-text-primary);
+		stroke-width: 1.2;
+	}
+	:global([data-theme='dark']) [data-y26-heatmap][data-mode='notes'] .y26-cell:not([data-note='']) {
+		fill: #d1bc8c;
+	}
+</style>

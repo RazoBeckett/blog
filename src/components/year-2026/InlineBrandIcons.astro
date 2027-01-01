@@ -1,0 +1,388 @@
+---
+import { OPENAI_LOGO_PATH, CLAUDE_LOGO_PATH } from './brandPaths';
+---
+
+<div hidden aria-hidden="true" data-y26-brand-icons></div>
+
+<script is:inline define:vars={{ OPENAI_LOGO_PATH, CLAUDE_LOGO_PATH }}>
+	let uidCounter = 0;
+
+	function antigravitySvg() {
+		uidCounter += 1;
+		const idBase = `y26-ag-${uidCounter}`;
+		return `<svg viewBox="0 0 128 128" class="y26-ic" aria-hidden="true"><defs><linearGradient id="${idBase}-v" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F59E0B"/><stop offset="48%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#2563EB"/></linearGradient><radialGradient id="${idBase}-r" cx="76%" cy="22%" r="50%"><stop offset="0%" stop-color="#EA4335"/><stop offset="100%" stop-color="#EA4335" stop-opacity="0"/></radialGradient><radialGradient id="${idBase}-g" cx="24%" cy="34%" r="48%"><stop offset="0%" stop-color="#34A853"/><stop offset="100%" stop-color="#34A853" stop-opacity="0"/></radialGradient><radialGradient id="${idBase}-y" cx="46%" cy="8%" r="40%"><stop offset="0%" stop-color="#FBBC05"/><stop offset="100%" stop-color="#FBBC05" stop-opacity="0"/></radialGradient></defs><path fill="url(#${idBase}-v)" d="M12.2 119.5c-5.8 2.9-10.2-.4-6.4-6.6C24.4 82.8 33.8 8 64 8s39.6 74.8 58.2 104.9c3.8 6.2-.6 9.5-6.4 6.6-20.1-10.1-31.3-49.2-51.8-49.2s-31.7 39.1-51.8 49.2z"/><path fill="url(#${idBase}-r)" d="M12.2 119.5c-5.8 2.9-10.2-.4-6.4-6.6C24.4 82.8 33.8 8 64 8s39.6 74.8 58.2 104.9c3.8 6.2-.6 9.5-6.4 6.6-20.1-10.1-31.3-49.2-51.8-49.2s-31.7 39.1-51.8 49.2z"/><path fill="url(#${idBase}-g)" d="M12.2 119.5c-5.8 2.9-10.2-.4-6.4-6.6C24.4 82.8 33.8 8 64 8s39.6 74.8 58.2 104.9c3.8 6.2-.6 9.5-6.4 6.6-20.1-10.1-31.3-49.2-51.8-49.2s-31.7 39.1-51.8 49.2z"/><path fill="url(#${idBase}-y)" d="M12.2 119.5c-5.8 2.9-10.2-.4-6.4-6.6C24.4 82.8 33.8 8 64 8s39.6 74.8 58.2 104.9c3.8 6.2-.6 9.5-6.4 6.6-20.1-10.1-31.3-49.2-51.8-49.2s-31.7 39.1-51.8 49.2z"/></svg>`;
+	}
+
+	function codexSvg() {
+		uidCounter += 1;
+		const gid = `y26-codex-${uidCounter}`;
+		return `<svg viewBox="0 0 250 250" class="y26-ic y26-ic-codex" aria-hidden="true"><defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x2="1" gradientTransform="matrix(0,249.335,-249.128,0,125,.332)"><stop stop-color="var(--y26-codex-start)"/><stop offset=".5" stop-color="var(--y26-codex-mid)"/><stop offset="1" stop-color="var(--y26-codex-end)"/></linearGradient></defs><path fill="url(#${gid})" d="m84.3 5.1q3.7-1.5 7.7-2.6 3.9-1 7.9-1.6 4-0.5 8.1-0.6 4 0 8 0.5 20.7 2.4 37.1 17.7 0.1 0.1 0.4 0.3 0.1 0 0.2 0 0 0 0.2 0 0 0 0.1 0 0 0 0.1 0 5.2-1.4 10.7-1.9 5.4-0.4 10.7 0.1 5.5 0.4 10.7 1.9 5.2 1.3 10.1 3.6l0.6 0.4 1.6 0.8q5.2 2.5 9.7 6.1 4.7 3.4 8.6 7.7 3.8 4.3 6.9 9.2 3 4.8 5.2 10.2 4.3 10.5 4.3 22.1 0.2 2.1 0 4.2-0.1 2.2-0.2 4.3-0.3 2.1-0.7 4.3-0.4 2.1-0.9 4.1 0 0.2 0 0.4 0 0.2 0 0.5 0 0.1 0.1 0.4 0.1 0.1 0.3 0.3 12.3 12.6 16.3 30 6 29.7-12.2 53.5l-1.9 2.2q-3 3.5-6.5 6.4-3.4 3.1-7.3 5.5-3.8 2.4-8.1 4.2-4.1 1.9-8.5 3.2-0.3 0-0.4 0.2-0.3 0-0.4 0.1-0.1 0.1-0.3 0.4 0 0.1-0.1 0.3c-2.7 7.7-5.3 14.2-10.2 20.7-12.5 16.5-30.8 25.5-51.5 25.5q-24.6-0.1-43.6-18.1-0.2-0.1-0.4-0.2-0.2-0.1-0.4-0.1-0.2 0-0.3 0-0.3 0-0.4 0c-5.4 1.7-10.9 1.9-16.7 1.9q-3.5 0-7-0.5-3.4-0.4-6.9-1.2-3.3-0.8-6.6-2-3.3-1.2-6.4-2.8-3.3-1.6-6.4-3.6-3-2-5.8-4.3-3-2.3-5.5-5-2.5-2.6-4.6-5.6c-2.2-2.7-4.3-5.4-5.8-8.5q-0.8-1.6-1.6-3.2-0.6-1.7-1.3-3.3-0.7-1.7-1.2-3.4-0.5-1.6-1-3.4-1.1-4-1.6-7.9-0.6-4-0.6-8 0-4 0.6-8 0.4-4 1.4-8 0 0 0-0.1 0-0.1 0-0.1 0.2-0.2 0.2-0.3 0-0.1-0.2-0.1 0-0.2 0-0.3 0-0.1-0.1-0.1 0-0.2 0-0.2-0.1-0.1-0.1-0.1-2.4-2.5-4.6-5.2-2.1-2.7-4-5.4-1.7-3-3.2-6-1.5-3.1-2.6-6.3-0.8-2-1.3-4.1-0.7-2-1.1-4-0.4-2.1-0.7-4.2-0.2-2.2-0.4-4.3-0.2-2.8-0.1-5.6 0-2.8 0.3-5.4 0.1-2.8 0.6-5.6 0.4-2.8 1.1-5.5 7-23.1 26.9-36.3 4.3-2.9 8.2-4.5 4.5-1.9 9-3.2 0.2 0 0.3-0.1 0.1-0.2 0.3-0.3 0.1 0 0.1-0.3 0.1-0.1 0.1-0.2 1-3.1 2.2-6 1-2.9 2.5-5.7 1.5-3 3.2-5.6 1.7-2.7 3.7-5.1 2.5-3.2 5.3-5.9 3-2.8 6.1-5.4 3.2-2.4 6.8-4.4 3.5-2 7.2-3.5zm48.3 146.4c-2.3 0.1-4.4 1-6 2.8-1.5 1.6-2.4 3.7-2.4 5.9 0 2.3 0.9 4.4 2.4 6.2 1.6 1.6 3.7 2.5 6 2.6h50.4c2.4 0.1 4.8-0.6 6.5-2.4 1.7-1.6 2.8-4 2.8-6.4 0-2.4-1.1-4.7-2.8-6.3-1.7-1.8-4.1-2.6-6.5-2.4zm-56.7-64.9c-1.2-1.9-3-3.4-5.3-3.9-2.2-0.5-4.5-0.3-6.5 0.9-2 1.1-3.5 3-4.1 5.2-0.7 2.2-0.4 4.6 0.6 6.5l17.7 30.9-17.5 29.5c-1.2 2-1.6 4.5-1.1 6.8 0.7 2.3 2.1 4.1 4.1 5.3 2 1.2 4.4 1.6 6.7 0.9 2.2-0.5 4.2-1.9 5.4-3.9l20.1-34.1q0.7-0.9 0.9-2.1 0.3-1.1 0.3-2.3 0-1.2-0.3-2.2-0.2-1.2-0.8-2.2z"/></svg>`;
+	}
+
+	const ICONS = {
+		youtube: () =>
+			'<svg viewBox="0 0 24 24" class="y26-ic" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
+		ps5: () =>
+			'<svg viewBox="0 0 24 24" class="y26-ic y26-ic-mono" aria-hidden="true"><path fill="currentColor" d="M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z"/></svg>',
+		nvidia: () =>
+			'<svg viewBox="0 0 24 24" class="y26-ic y26-ic-nvidia" aria-hidden="true"><path fill="currentColor" d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z"/></svg>',
+		opencode: () =>
+			'<svg viewBox="0 0 240 300" class="y26-ic" aria-hidden="true"><rect x="60" y="120" width="120" height="120" class="y26-oc-inner"/><path class="y26-oc-outer" d="M180 60H60V240H180V60ZM240 300H0V0H240V300Z"/></svg>',
+		github: () =>
+			'<svg viewBox="0 0 24 24" class="y26-ic y26-ic-mono" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
+		pr: () =>
+			'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="y26-ic y26-ic-pr" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M5 9v12"/><circle cx="19" cy="18" r="3"/><path d="m15 9-3-3 3-3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/></svg>',
+		anthropic: () =>
+			'<svg viewBox="0 0 24 24" class="y26-ic y26-ic-mono" aria-hidden="true"><path fill="currentColor" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg>',
+		openai: () =>
+			`<svg viewBox="100 100 411 411" class="y26-ic y26-ic-mono" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="${OPENAI_LOGO_PATH}"/></svg>`,
+		codex: codexSvg,
+		chatgpt: () =>
+			`<svg viewBox="100 100 411 411" class="y26-ic y26-ic-chatgpt" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="${OPENAI_LOGO_PATH}"/></svg>`,
+		antigravity: antigravitySvg,
+		claudecode: () =>
+			`<svg viewBox="0 0 256 257" class="y26-ic y26-ic-claude" aria-hidden="true"><path fill="currentColor" d="${CLAUDE_LOGO_PATH}"/></svg>`,
+		database: () =>
+			'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" class="y26-ic y26-ic-db" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>',
+		t3code: () =>
+			'<svg viewBox="7 29 111 74" class="y26-ic y26-ic-t3" aria-hidden="true"><path fill="currentColor" d="M33.4509 93V47.56H15.5309V37H64.3309V47.56H46.4109V93H33.4509ZM86.7253 93.96C82.832 93.96 78.9653 93.4533 75.1253 92.44C71.2853 91.3733 68.032 89.88 65.3653 87.96L70.4053 78.04C72.5386 79.5867 75.0186 80.8133 77.8453 81.72C80.672 82.6267 83.5253 83.08 86.4053 83.08C89.6586 83.08 92.2186 82.44 94.0853 81.16C95.952 79.88 96.8853 78.12 96.8853 75.88C96.8853 73.7467 96.0586 72.0667 94.4053 70.84C92.752 69.6133 90.0853 69 86.4053 69H80.4853V60.44L96.0853 42.76L97.5253 47.4H68.1653V37H107.365V45.4L91.8453 63.08L85.2853 59.32H89.0453C95.9253 59.32 101.125 60.8667 104.645 63.96C108.165 67.0533 109.925 71.0267 109.925 75.88C109.925 79.0267 109.099 81.9867 107.445 84.76C105.792 87.48 103.259 89.6933 99.8453 91.4C96.432 93.1067 92.0586 93.96 86.7253 93.96Z"/></svg>',
+		anomaly: () =>
+			'<svg viewBox="0 0 24 24" class="y26-ic y26-ic-anomaly" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5.5 20.5 16.5 3.5l-2 12.2M4.5 14.3l14.8-2.6"/></svg>',
+		blood: null,
+		laptop: () =>
+			'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="y26-ic y26-ic-laptop" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
+		jobs: () =>
+			'<svg viewBox="0 0 24 24" fill="none" class="y26-ic y26-ic-jobs" aria-hidden="true"><path d="M20.9941 13.8682C20.964 16.9825 20.7816 19.8504 19.6816 20.8281C18.3636 21.9996 16.2425 22 12 22C7.75755 22 5.63639 21.9995 4.31836 20.8281C3.21839 19.8504 3.03597 16.9825 3.00586 13.8682L8.01074 15.3691C8.08699 16.1017 8.56257 16.7407 9.25684 17.0186L9.95703 17.2988C11.2683 17.8233 12.7317 17.8233 14.043 17.2988L14.7432 17.0186C15.4374 16.7407 15.913 16.1017 15.9893 15.3691L20.9941 13.8682ZM14 12.5C14.2761 12.5 14.5 12.7239 14.5 13V15.1611C14.5 15.3656 14.3754 15.55 14.1855 15.626L13.4854 15.9062C12.5319 16.2875 11.4681 16.2875 10.5146 15.9062L9.81445 15.626C9.62462 15.55 9.5 15.3656 9.5 15.1611V13C9.5 12.7239 9.72386 12.5 10 12.5H14ZM13.4395 2.25C13.5528 2.24998 13.6411 2.24984 13.7246 2.25488C14.785 2.31911 15.7141 2.9889 16.1104 3.97461C16.1415 4.05211 16.1693 4.13582 16.2051 4.24316L16.208 4.25293C16.2914 4.47725 16.4833 4.73179 16.751 4.93555C16.7806 4.95812 16.8101 4.97991 16.8398 5C18.9937 5.00251 20.1186 5.04232 20.8936 5.67285C21.0525 5.80219 21.1978 5.94749 21.3271 6.10645C22.0001 6.93355 22 8.15922 22 10.6094C22 11.2308 22.0003 11.5418 21.8496 11.7842C21.8202 11.8314 21.7868 11.8763 21.75 11.918C21.5611 12.132 21.2631 12.2209 20.668 12.3994L16 13.7998V13C16 11.8954 15.1046 11 14 11H10C8.89543 11 8 11.8954 8 13V13.7998L3.33203 12.3994C2.73688 12.2209 2.4389 12.132 2.25 11.918C2.2132 11.8763 2.17976 11.8314 2.15039 11.7842C1.99968 11.5418 2 11.2308 2 10.6094C2 8.15922 1.99987 6.93355 2.67285 6.10645C2.80219 5.94749 2.9475 5.80219 3.10645 5.67285C3.88138 5.04232 5.00625 5.00251 7.16016 5C7.18994 4.97992 7.21936 4.95812 7.24902 4.93555C7.51674 4.73178 7.70858 4.47718 7.79199 4.25293C7.82993 4.13913 7.85872 4.054 7.89062 3.97461C8.28688 2.98892 9.21498 2.31913 10.2754 2.25488C10.3589 2.24983 10.4472 2.24998 10.5605 2.25H13.4395ZM10.3662 3.75195C9.8842 3.78115 9.46235 4.08613 9.28223 4.53418C9.27072 4.56284 9.25743 4.59899 9.21875 4.71484L9.2168 4.7207L9.21484 4.72754L9.20215 4.76562L9.2002 4.77051L9.19629 4.78125L9.19238 4.79297L9.1875 4.80469L9.18262 4.81445L9.18164 4.81836C9.15749 4.87982 9.13043 4.94044 9.10156 5H14.8984C14.8695 4.94037 14.8425 4.87989 14.8184 4.81836L14.8174 4.81445L14.8125 4.80469L14.8086 4.79297L14.8037 4.78125L14.7998 4.77051L14.7979 4.76562L14.7852 4.72754L14.7832 4.7207L14.7812 4.71484C14.7421 4.59759 14.7301 4.56237 14.7188 4.53418C14.5386 4.08613 14.1158 3.78115 13.6338 3.75195C13.6016 3.75002 13.5616 3.75 13.4189 3.75H10.5811C10.438 3.75 10.3984 3.75001 10.3662 3.75195Z" fill="currentColor"/></svg>',
+		tool: () =>
+			'<svg viewBox="0 0 24 24" fill="none" class="y26-ic y26-ic-tool" aria-hidden="true"><path d="M13.5744 14.1277L6.31165 21.3914C5.46538 22.2375 4.83053 22.167 4.05482 21.3914L3.41908 20.7566C2.64337 19.9807 2.5728 19.3451 3.41908 18.4988L10.6818 11.2351L13.5744 14.1277Z" fill="currentColor"/><path d="M10.8263 2.48512C11.4611 1.85047 12.0257 1.85058 12.59 2.41481L12.8712 2.69703C13.506 3.33177 13.4361 3.8252 13.2951 4.38942L18.7267 9.82203C21.4074 12.5027 21.9722 15.8889 20.0675 19.6277C19.4325 17.2999 17.8101 15.5359 15.6232 14.0545L9.62611 8.05836C9.06199 8.19929 8.56846 8.26927 7.93372 7.63453L7.6515 7.35231C7.08731 6.78803 7.0872 6.22436 7.72181 5.58961L10.8263 2.48512Z" fill="currentColor"/></svg>',
+		call: () =>
+			'<svg viewBox="0 0 24 24" fill="none" class="y26-ic y26-ic-call" aria-hidden="true"><path d="M16.5562 12.9062L16.1007 13.359C16.1007 13.359 15.0181 14.4355 12.0631 11.4972C9.10812 8.55901 10.1907 7.48257 10.1907 7.48257L10.4775 7.19738C11.1841 6.49484 11.2507 5.36691 10.6342 4.54348L9.37326 2.85908C8.61028 1.83992 7.13596 1.70529 6.26145 2.57483L4.69185 4.13552C4.25823 4.56668 3.96765 5.12559 4.00289 5.74561C4.09304 7.33182 4.81071 10.7447 8.81536 14.7266C13.0621 18.9492 17.0468 19.117 18.6763 18.9651C19.1917 18.9171 19.6399 18.6546 20.0011 18.2954L21.4217 16.883C22.3806 15.9295 22.1102 14.2949 20.8833 13.628L18.9728 12.5894C18.1672 12.1515 17.1858 12.2801 16.5562 12.9062Z" fill="currentColor"/></svg>',
+		skills: () =>
+			'<svg viewBox="0 0 24 24" fill="none" class="y26-ic y26-ic-skills" aria-hidden="true"><path d="M14.75 5.75H16.2021C16.5773 5.75 16.9258 5.75 17.25 5.75223V10.6189L16.5448 10.2248L16.5361 10.22C16.5017 10.2007 16.4388 10.1654 16.3765 10.138C16.2946 10.1019 16.1649 10.056 16 10.056C15.8351 10.056 15.7054 10.1019 15.6235 10.138C15.5612 10.1654 15.4983 10.2007 15.4639 10.22L15.4552 10.2248L14.75 10.6189V5.75Z" fill="currentColor"/><path d="M22 11.5479V13.75C22 17.5212 22 19.4069 20.8284 20.5784C19.6569 21.75 17.7712 21.75 14 21.75H10C6.22876 21.75 4.34315 21.75 3.17157 20.5784C2 19.4069 2 17.5212 2 13.75V6.69975C2 5.81722 2 5.37595 2.06935 5.00839C2.37464 3.39031 3.64031 2.12464 5.25839 1.81935C5.62595 1.75 6.06722 1.75 6.94975 1.75C7.33642 1.75 7.52976 1.75 7.71557 1.76738C8.51665 1.84229 9.27652 2.15704 9.89594 2.67051C10.0396 2.78961 10.1763 2.92633 10.4497 3.19975L11 3.75C11.8158 4.56578 12.2237 4.97367 12.7121 5.24543C12.8851 5.34169 13.0649 5.4249 13.25 5.49443V5.75V11.1739L13.25 11.2029C13.2499 11.338 13.2498 11.5053 13.2684 11.6456C13.2878 11.7914 13.3512 12.1235 13.6686 12.3428C14.0156 12.5825 14.371 12.4922 14.5327 12.433C14.6682 12.3835 14.8147 12.3014 14.9195 12.2426L14.9448 12.2284L16 11.6387L17.0552 12.2284L17.0805 12.2426C17.1853 12.3014 17.3318 12.3835 17.4673 12.433C17.629 12.4922 17.9844 12.5825 18.3314 12.3428C18.6488 12.1235 18.7122 11.7914 18.7316 11.6456C18.7502 11.5053 18.7501 11.338 18.75 11.2029L18.75 11.1739V5.79686C19.7988 5.86911 20.4872 6.05274 21.0062 6.51946C21.0849 6.59024 21.1598 6.66514 21.2305 6.74383C22 7.59935 22 8.91554 22 11.5479Z" fill="currentColor"/></svg>',
+		roadmap: () =>
+			'<svg viewBox="0 0 24 24" fill="none" class="y26-ic y26-ic-roadmap" aria-hidden="true"><path d="M2.43627 5.1464C2 5.64299 2 6.49442 2 8.19727V17.5906C2 18.7965 2 19.3995 2.3146 19.8535C2.62919 20.3075 3.17921 20.4981 4.27924 20.8795L5.57343 21.3282C6.27436 21.5712 6.81371 21.7582 7.26633 21.8786C7.5616 21.9571 7.83333 21.7254 7.83333 21.4198V6.26964C7.83333 6.02072 7.64964 5.81065 7.40837 5.74945C7.01914 5.65072 6.55127 5.48852 5.91002 5.2662C4.35676 4.72771 3.58014 4.45847 2.98922 4.73189C2.77941 4.82897 2.59116 4.97009 2.43627 5.1464Z" fill="currentColor"/><path d="M12.6204 3.4805L11.0844 4.5455C10.5287 4.93078 10.1215 5.21314 9.77375 5.41446C9.60895 5.50986 9.5 5.68245 9.5 5.87288V20.9198C9.5 21.2904 9.88398 21.5218 10.1962 21.3221C10.5312 21.1077 10.9149 20.8417 11.3796 20.5195L12.9156 19.4545C13.4712 19.0692 13.8785 18.7868 14.2262 18.5855C14.3911 18.4901 14.5 18.3175 14.5 18.1271V3.08018C14.5 2.70959 14.116 2.4782 13.8038 2.67791C13.4688 2.89225 13.0851 3.15828 12.6204 3.4805Z" fill="currentColor"/><path d="M19.7208 3.12048L18.4266 2.6718C17.7256 2.42877 17.1863 2.24182 16.7337 2.12142C16.4384 2.04287 16.1667 2.27464 16.1667 2.58018V17.7303C16.1667 17.9793 16.3504 18.1893 16.5916 18.2505C16.9809 18.3493 17.4488 18.5115 18.09 18.7338C19.6432 19.2723 20.4199 19.5415 21.0108 19.2681C21.2206 19.171 21.4088 19.0299 21.5637 18.8536C22 18.357 22 17.5056 22 15.8027V6.40943C22 5.20344 22 4.60045 21.6854 4.14649C21.3708 3.69252 20.8208 3.50184 19.7208 3.12048Z" fill="currentColor"/></svg>',
+		tea: () =>
+			'<svg viewBox="0 0 24 24" fill="none" class="y26-ic y26-ic-tea" aria-hidden="true"><path d="M2.2509 11.8809C2.2404 12.057 2.26536 12.2706 2.3153 12.6978L2.71598 16.1258C2.89681 17.6729 3.72352 19.0714 4.99182 19.9757C5.9263 20.6419 7.04537 21 8.19303 21H11.8069C12.9546 21 14.0736 20.6419 15.0081 19.9757C15.8116 19.4028 16.4378 18.6317 16.8349 17.75H19C21.0711 17.75 22.75 16.0711 22.75 14C22.75 11.9289 21.0711 10.25 19 10.25H16.7212C16.5325 10.1455 16.3244 10.0703 16.1027 10.0309C15.929 10 15.7139 10 15.2838 10H4.71612C4.286 10 4.07094 10 3.89725 10.0309C2.98677 10.1928 2.30599 10.9577 2.2509 11.8809ZM17.7369 11.75C17.7424 11.7932 17.7464 11.8369 17.749 11.8809C17.7595 12.057 17.7346 12.2706 17.6847 12.6977L17.284 16.1258C17.2791 16.1673 17.2738 16.2087 17.268 16.25H19C20.2426 16.25 21.25 15.2426 21.25 14C21.25 12.7574 20.2426 11.75 19 11.75H17.7369Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M10.5305 1.46967C10.8234 1.76256 10.8234 2.23744 10.5305 2.53033C10.2711 2.78972 10.2711 3.21028 10.5305 3.46967C11.3757 4.31485 11.3757 5.68515 10.5305 6.53033C10.2376 6.82322 9.76271 6.82322 9.46982 6.53033C9.17693 6.23744 9.17693 5.76256 9.46982 5.46967C9.72921 5.21028 9.72921 4.78972 9.46982 4.53033C8.62464 3.68515 8.62464 2.31485 9.46982 1.46967C9.76271 1.17678 10.2376 1.17678 10.5305 1.46967Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M6.03033 2.96967C6.32322 3.26256 6.32322 3.73744 6.03033 4.03033L5.91421 4.14645C5.67096 4.3897 5.6436 4.77479 5.85 5.05C6.50429 5.92239 6.41753 7.14313 5.64645 7.91421L5.53033 8.03033C5.23744 8.32322 4.76256 8.32322 4.46967 8.03033C4.17678 7.73744 4.17678 7.26256 4.46967 6.96967L4.58579 6.85355C4.82904 6.6103 4.8564 6.22521 4.65 5.95C3.99571 5.07761 4.08247 3.85687 4.85355 3.08579L4.96967 2.96967C5.26256 2.67678 5.73744 2.67678 6.03033 2.96967Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M15.5303 2.96967C15.8232 3.26256 15.8232 3.73744 15.5303 4.03033L15.4142 4.14645C15.171 4.3897 15.1436 4.77479 15.35 5.05C16.0043 5.92239 15.9175 7.14313 15.1464 7.91421L15.0303 8.03033C14.7374 8.32322 14.2626 8.32322 13.9697 8.03033C13.6768 7.73744 13.6768 7.26256 13.9697 6.96967L14.0858 6.85355C14.329 6.6103 14.3564 6.22521 14.15 5.95C13.4957 5.07761 13.5825 3.85687 14.3536 3.08579L14.4697 2.96967C14.7626 2.67678 15.2374 2.67678 15.5303 2.96967Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>',
+		agents: () =>
+			'<svg viewBox="0 0 24 24" fill="none" class="y26-ic y26-ic-agents" aria-hidden="true"><path d="M12 3C17.2 3 19.75 6 19.75 10.75V16C19.75 19.4 18.4 21 15 21H9C5.6 21 4.25 19.4 4.25 16V10.75C4.25 6 6.8 3 12 3ZM12.25 15.25C11.8358 15.25 11.5 15.5858 11.5 16C11.5 16.4142 11.8358 16.75 12.25 16.75H14.75C15.1642 16.75 15.5 16.4142 15.5 16C15.5 15.5858 15.1642 15.25 14.75 15.25H12.25ZM10.75 8C10.3358 8 10 8.33579 10 8.75V10.75C10 11.1642 10.3358 11.5 10.75 11.5C11.1642 11.5 11.5 11.1642 11.5 10.75V8.75C11.5 8.33579 11.1642 8 10.75 8ZM16 8C15.5858 8 15.25 8.33579 15.25 8.75V10.75C15.25 11.1642 15.5858 11.5 16 11.5C16.4142 11.5 16.75 11.1642 16.75 10.75V8.75C16.75 8.33579 16.4142 8 16 8Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path d="M2 9.75C2.41421 9.75 2.75 10.0858 2.75 10.5V14C2.75 14.4142 2.41421 14.75 2 14.75C1.58579 14.75 1.25 14.4142 1.25 14V10.5C1.25 10.0858 1.58579 9.75 2 9.75Z" fill="currentColor"/><path d="M22 9.75C22.4142 9.75 22.75 10.0858 22.75 10.5V14C22.75 14.4142 22.4142 14.75 22 14.75C21.5858 14.75 21.25 14.4142 21.25 14V10.5C21.25 10.0858 21.5858 9.75 22 9.75Z" fill="currentColor"/></svg>',
+		repeat: () =>
+			'<svg viewBox="0 0 24 24" fill="none" class="y26-ic y26-ic-repeat" aria-hidden="true"><path d="M8.46967 2.46967C8.76256 2.17678 9.23744 2.17678 9.53033 2.46967L11.5303 4.46967C11.7448 4.68417 11.809 5.00676 11.6929 5.28701C11.5768 5.56727 11.3033 5.75 11 5.75H9C5.54822 5.75 2.75 8.54822 2.75 12C2.75 15.4517 5.54846 18.25 9.00028 18.25H9.5C9.91421 18.25 10.25 18.5858 10.25 19C10.25 19.4142 9.91421 19.75 9.5 19.75H9.00028C4.72011 19.75 1.25 16.2802 1.25 12C1.25 7.71979 4.71979 4.25 9 4.25H9.18934L8.46967 3.53033C8.17678 3.23744 8.17678 2.76256 8.46967 2.46967ZM13.75 5C13.75 4.58579 14.0858 4.25 14.5 4.25H15C19.2802 4.25 22.75 7.71979 22.75 12C22.75 16.2802 19.2802 19.75 15 19.75H14.8107L15.5303 20.4697C15.8232 20.7626 15.8232 21.2374 15.5303 21.5303C15.2374 21.8232 14.7626 21.8232 14.4697 21.5303L12.4697 19.5303C12.2552 19.3158 12.191 18.9932 12.3071 18.713C12.4232 18.4327 12.6967 18.25 13 18.25H15C18.4518 18.25 21.25 15.4518 21.25 12C21.25 8.54822 18.4518 5.75 15 5.75H14.5C14.0858 5.75 13.75 5.41421 13.75 5Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>',
+	};
+
+	const RULES = [
+		{ key: 'claudecode', re: /\bClaude Code\b/g },
+		{ key: 't3code', re: /\bT3 Code\b/g },
+		{ key: 'opencode', re: /\bOpenCode\b/g },
+		{ key: 'antigravity', re: /\bAntigravity\b/g },
+		{ key: 'anthropic', re: /\bAnthropic\b/g },
+		{ key: 'chatgpt', re: /\bChatGPT\b/g },
+		{ key: 'openai', re: /\bOpenAI\b/g },
+		{ key: 'codex', re: /\bCodex\b/g },
+		{ key: 'youtube', re: /\bYouTube\b/g },
+		{ key: 'nvidia', re: /\bNvidia\b/g },
+		{ key: 'github', re: /\bGitHub\b/g },
+		{ key: 'anomaly', re: /\bAnomaly\b/g },
+		{ key: 'ps5', re: /\bPS5\b/g },
+		{ key: 'pr', re: /\bPRs\b/g },
+		{ key: 'database', re: /\b(?:D|d)atabases?\b/g },
+		{ key: 'blood', re: /\bBlood\b/g },
+		{ key: 'laptop', re: /\b(?:L|l)aptop\b/g },
+		{ key: 'jobs', re: /\bjobs\b/g },
+		{ key: 'tool', re: /\btool\b/g },
+		{ key: 'call', re: /\bcall(?= me\b|\s+hits\b)/g },
+		{ key: 'skills', re: /\bskills\b/g },
+		{ key: 'roadmap', re: /\broadmap\b/g },
+		{ key: 'tea', re: /\b(?:T|t)ea\b/g },
+		{ key: 'agents', re: /\bagents\b/g },
+		{ key: 'repeat', re: /\brepeat\b/g },
+	];
+
+	const COMBINED = new RegExp(RULES.map((r) => `(${r.re.source})`).join('|'), 'g');
+
+	function createIconNode(key) {
+		const wrap = document.createElement('span');
+		wrap.className = 'y26-ic-wrap';
+		wrap.setAttribute('aria-hidden', 'true');
+		if (key === 'blood') {
+			wrap.textContent = '🩸';
+			wrap.classList.add('y26-ic-emoji');
+		} else if (ICONS[key]) {
+			wrap.innerHTML = ICONS[key]();
+		}
+		return wrap;
+	}
+
+	function shouldSkipNode(node) {
+		let el = node.parentElement;
+		while (el && !el.classList.contains('prose-content')) {
+			const tag = el.tagName;
+			if (
+				tag === 'SCRIPT' ||
+				tag === 'STYLE' ||
+				tag === 'CODE' ||
+				tag === 'PRE' ||
+				tag === 'SVG' ||
+				tag === 'BUTTON' ||
+				/^H[1-6]$/.test(tag) ||
+				el.classList.contains('y26-card') ||
+				el.classList.contains('y26-hover-wrap') ||
+				el.classList.contains('y26-ic-token') ||
+				el.classList.contains('y26-ic-wrap')
+			) {
+				return true;
+			}
+			el = el.parentElement;
+		}
+		return false;
+	}
+
+	function applyInlineIcons() {
+		const prose = document.querySelector('.prose-content');
+		if (!prose || prose.dataset.y26IconsBound === 'true') return;
+		prose.dataset.y26IconsBound = 'true';
+
+		prose.querySelectorAll('a[href]').forEach((link) => {
+			link.setAttribute('target', '_blank');
+			link.setAttribute('rel', 'noopener noreferrer');
+		});
+
+		const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
+		const textNodes = [];
+		let current;
+		while ((current = walker.nextNode())) {
+			if (!current.nodeValue || !current.nodeValue.trim()) continue;
+			if (shouldSkipNode(current)) continue;
+			COMBINED.lastIndex = 0;
+			if (COMBINED.test(current.nodeValue)) {
+				textNodes.push(current);
+			}
+		}
+
+		const createdTokens = [];
+		for (const node of textNodes) {
+			const text = node.nodeValue;
+			COMBINED.lastIndex = 0;
+			let lastIndex = 0;
+			let match;
+			const frag = document.createDocumentFragment();
+			let changed = false;
+
+			while ((match = COMBINED.exec(text)) !== null) {
+				const ruleIndex = match.slice(1).findIndex((group) => group !== undefined);
+				if (ruleIndex === -1) continue;
+				const key = RULES[ruleIndex].key;
+				const word = match[0];
+				if (match.index > lastIndex) {
+					frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+				}
+				const token = document.createElement('span');
+				token.className = 'y26-ic-token';
+				token.dataset.iconKey = key;
+				token.textContent = word;
+				frag.appendChild(token);
+				createdTokens.push(token);
+				lastIndex = match.index + word.length;
+				changed = true;
+			}
+
+			if (changed) {
+				if (lastIndex < text.length) {
+					frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+				}
+				node.parentNode.replaceChild(frag, node);
+			}
+		}
+
+		const minGap = Math.max(360, Math.min(560, Math.round(window.innerHeight * 0.55)));
+		const lastTopByKey = new Map();
+		const lastBlockByKey = new Map();
+
+		for (const token of createdTokens) {
+			const key = token.dataset.iconKey;
+			const block = token.closest('p, li, blockquote') || token;
+			const top = token.getBoundingClientRect().top + window.scrollY;
+			const prevTop = lastTopByKey.get(key);
+			const prevBlock = lastBlockByKey.get(key);
+
+			if (prevBlock === block) continue;
+			if (prevTop !== undefined && top - prevTop < minGap) continue;
+
+			const anchor = token.closest('a');
+			if (anchor && anchor.textContent.trim().startsWith(token.textContent.trim())) {
+				const group = document.createElement('span');
+				group.className = 'y26-ic-token';
+				anchor.parentNode.insertBefore(group, anchor);
+				group.appendChild(createIconNode(key));
+				group.appendChild(anchor);
+			} else {
+				token.prepend(createIconNode(key));
+			}
+			lastTopByKey.set(key, top);
+			lastBlockByKey.set(key, block);
+		}
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', applyInlineIcons);
+	} else {
+		applyInlineIcons();
+	}
+	document.addEventListener('astro:page-load', applyInlineIcons);
+</script>
+
+<style is:global>
+	.y26-ic-token {
+		display: inline;
+		white-space: nowrap;
+	}
+	.y26-ic-wrap {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 0.84em;
+		height: 1.16cap;
+		overflow: hidden;
+		vertical-align: -0.06em;
+		vertical-align: -0.08cap;
+		margin-right: 0.24em;
+		line-height: 0;
+	}
+	.y26-ic {
+		display: block;
+		width: auto;
+		height: 0.84em;
+		height: 1.14cap;
+		flex-shrink: 0;
+	}
+	.y26-ic-nvidia {
+		color: #5f9900;
+	}
+	[data-theme='dark'] .y26-ic-nvidia {
+		color: #76b900;
+	}
+	.y26-ic-claude {
+		color: #c85e3c;
+	}
+	[data-theme='dark'] .y26-ic-claude {
+		color: #e07f5d;
+	}
+	.y26-ic-emoji {
+		font-size: 0.8em;
+		font-size: 1.05cap;
+		margin-right: 0.2em;
+	}
+	.y26-ic-mono {
+		color: #181717;
+	}
+	[data-theme='dark'] .y26-ic-mono {
+		color: #f4f2ee;
+	}
+	.y26-oc-inner {
+		fill: #cfcecd;
+	}
+	.y26-oc-outer {
+		fill: #211e1e;
+	}
+	[data-theme='dark'] .y26-oc-inner {
+		fill: #4b4646;
+	}
+	[data-theme='dark'] .y26-oc-outer {
+		fill: #f1ecec;
+	}
+	.y26-ic-t3 {
+		height: 0.68em;
+		height: 0.94cap;
+		color: #141416;
+	}
+	[data-theme='dark'] .y26-ic-t3 {
+		color: #f4f2ee;
+	}
+	.y26-ic-anomaly {
+		color: #181717;
+	}
+	[data-theme='dark'] .y26-ic-anomaly {
+		color: #f4f2ee;
+	}
+	.y26-ic-pr {
+		color: #6d28d9;
+	}
+	[data-theme='dark'] .y26-ic-pr {
+		color: #a78bfa;
+	}
+	.y26-ic-db {
+		color: #8e24aa;
+	}
+	[data-theme='dark'] .y26-ic-db {
+		color: #d568ea;
+	}
+	:root {
+		--y26-codex-start: #7c6cf0;
+		--y26-codex-mid: #4f6ef7;
+		--y26-codex-end: #2da6f5;
+	}
+	[data-theme='dark'] {
+		--y26-codex-start: #a79dff;
+		--y26-codex-mid: #7390ff;
+		--y26-codex-end: #52c3ff;
+	}
+	.y26-ic-chatgpt {
+		color: #0d8a6a;
+	}
+	[data-theme='dark'] .y26-ic-chatgpt {
+		color: #19c39a;
+	}
+	.y26-ic-laptop {
+		color: #475569;
+	}
+	[data-theme='dark'] .y26-ic-laptop {
+		color: #cbd5e1;
+	}
+	.y26-ic-jobs {
+		color: #92400e;
+	}
+	[data-theme='dark'] .y26-ic-jobs {
+		color: #d1a954;
+	}
+	.y26-ic-tool {
+		color: #334155;
+	}
+	[data-theme='dark'] .y26-ic-tool {
+		color: #94a3b8;
+	}
+	.y26-ic-call {
+		color: #15803d;
+	}
+	[data-theme='dark'] .y26-ic-call {
+		color: #4ade80;
+	}
+	.y26-ic-skills {
+		color: #b45309;
+	}
+	[data-theme='dark'] .y26-ic-skills {
+		color: #fbbf24;
+	}
+	.y26-ic-roadmap {
+		color: #0f766e;
+	}
+	[data-theme='dark'] .y26-ic-roadmap {
+		color: #2dd4bf;
+	}
+	.y26-ic-tea {
+		color: #a16207;
+	}
+	[data-theme='dark'] .y26-ic-tea {
+		color: #e0b36a;
+	}
+	.y26-ic-agents {
+		color: #2563eb;
+	}
+	[data-theme='dark'] .y26-ic-agents {
+		color: #7aa2f7;
+	}
+	.y26-ic-repeat {
+		color: #52525b;
+	}
+	[data-theme='dark'] .y26-ic-repeat {
+		color: #a1a1aa;
+	}
+</style>

@@ -1,0 +1,328 @@
+---
+interface Props {
+	label: string;
+	href: string;
+	tweetUrl: string;
+	caption: string;
+	dateLabel: string;
+	videoSrc: string;
+	posterSrc: string;
+}
+
+const { label, href, tweetUrl, caption, dateLabel, videoSrc, posterSrc } = Astro.props;
+const cardId = `hc-tweet-${label.replace(/[^a-z0-9]/gi, '').toLowerCase()}`;
+---
+
+<span class="y26-hover-wrap y26-tweet-wrap" data-y26-tweet-card>
+	<a
+		href={href}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="y26-hover-trigger y26-tweet-trigger"
+		aria-describedby={cardId}
+	><code>{label}</code></a>
+	<span id={cardId} role="tooltip" class="y26-hover-panel y26-tweet-panel" data-open="false">
+		<span class="y26-tweet-head">
+			<span class="y26-tweet-author">Razo Beckett <span class="y26-tweet-handle">@RazoBeckett · {dateLabel}</span></span>
+			<a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="y26-tweet-x-link" aria-label={`View ${label} post on X`}>
+				<svg viewBox="0 0 24 24" class="y26-hover-x" aria-hidden="true">
+					<path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+				</svg>
+			</a>
+		</span>
+		<span class="y26-tweet-caption">{caption}</span>
+		<span class="y26-tweet-media">
+			<video
+				class="y26-tweet-video"
+				data-tweet-video
+				src={videoSrc}
+				poster={posterSrc}
+				muted
+				loop
+				playsinline
+				preload="none"
+			></video>
+			<button
+				type="button"
+				class="y26-tweet-mute"
+				data-tweet-mute
+				data-muted="true"
+				aria-label="Unmute video"
+			>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="y26-ic-sound-off" aria-hidden="true">
+					<path d="M11 5L6 9H2v6h4l5 4V5z"/>
+					<line x1="23" y1="9" x2="17" y2="15"/>
+					<line x1="17" y1="9" x2="23" y2="15"/>
+				</svg>
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="y26-ic-sound-on" aria-hidden="true">
+					<path d="M11 5L6 9H2v6h4l5 4V5z"/>
+					<path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+					<path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+				</svg>
+			</button>
+		</span>
+		<span class="y26-tweet-footer">
+			<span class="y26-tweet-repo">{label}</span>
+			<span class="y26-tweet-links">
+				<a href={tweetUrl} target="_blank" rel="noopener noreferrer" class="y26-tweet-meta-link">Post on X</a>
+				<span class="y26-tweet-dot" aria-hidden="true">·</span>
+				<a href={href} target="_blank" rel="noopener noreferrer" class="y26-tweet-meta-link">GitHub repo →</a>
+			</span>
+		</span>
+	</span>
+</span>
+
+<script is:inline>
+	(() => {
+		if (window.__y26TweetCardsBound) {
+			if (document.readyState !== 'loading') window.__y26InitTweetCards?.();
+			return;
+		}
+		window.__y26TweetCardsBound = true;
+
+		function initTweetCards() {
+			document.querySelectorAll('[data-y26-tweet-card]').forEach((wrap) => {
+				if (wrap.dataset.bound === 'true') return;
+				wrap.dataset.bound = 'true';
+
+				const trigger = wrap.querySelector('.y26-tweet-trigger');
+				const panel = wrap.querySelector('.y26-tweet-panel');
+				const video = wrap.querySelector('[data-tweet-video]');
+				const muteBtn = wrap.querySelector('[data-tweet-mute]');
+				if (!trigger || !panel || !video) return;
+
+				let openTimer = null;
+				let closeTimer = null;
+
+				const positionPanel = () => {
+					const rect = trigger.getBoundingClientRect();
+					const panelW = Math.min(380, window.innerWidth - 24);
+					const pad = 12;
+					const center = rect.left + rect.width / 2;
+					let offsetX = 0;
+					if (center - panelW / 2 < pad) {
+						offsetX = pad - (center - panelW / 2);
+					} else if (center + panelW / 2 > window.innerWidth - pad) {
+						offsetX = window.innerWidth - pad - (center + panelW / 2);
+					}
+					panel.style.setProperty('--hc-shift', `${Math.round(offsetX)}px`);
+					const headerH = document.querySelector('header')?.getBoundingClientRect().height || 72;
+					const panelH = panel.offsetHeight || 310;
+					panel.dataset.side = rect.top - headerH < panelH + 24 ? 'bottom' : 'top';
+				};
+
+				const stopVideo = () => {
+					video.pause();
+					try {
+						video.currentTime = 0;
+					} catch {}
+				};
+
+				const playVideo = () => {
+					if (panel.dataset.open !== 'true') return;
+					const attempt = video.play();
+					if (attempt && typeof attempt.catch === 'function') {
+						attempt.catch(() => {
+							video.muted = true;
+							if (muteBtn) {
+								muteBtn.dataset.muted = 'true';
+								muteBtn.setAttribute('aria-label', 'Unmute video');
+							}
+							video.play().catch(() => {});
+						});
+					}
+				};
+
+				if (muteBtn) {
+					muteBtn.addEventListener('click', (e) => {
+						e.preventDefault();
+						e.stopPropagation();
+						const nextMuted = !video.muted;
+						video.muted = nextMuted;
+						muteBtn.dataset.muted = nextMuted ? 'true' : 'false';
+						muteBtn.setAttribute('aria-label', nextMuted ? 'Unmute video' : 'Mute video');
+						if (video.paused && panel.dataset.open === 'true') {
+							video.play().catch(() => {});
+						}
+					});
+				}
+
+				const open = (immediate) => {
+					clearTimeout(closeTimer);
+					const run = () => {
+						positionPanel();
+						panel.dataset.open = 'true';
+						playVideo();
+					};
+					if (immediate) {
+						clearTimeout(openTimer);
+						run();
+					} else {
+						openTimer = setTimeout(run, 150);
+					}
+				};
+
+				const close = () => {
+					clearTimeout(openTimer);
+					closeTimer = setTimeout(() => {
+						panel.dataset.open = 'false';
+						stopVideo();
+					}, 160);
+				};
+
+				wrap.addEventListener('mouseenter', () => open(false));
+				wrap.addEventListener('mouseleave', close);
+				trigger.addEventListener('focus', () => open(true));
+				wrap.addEventListener('focusout', (e) => {
+					if (!wrap.contains(e.relatedTarget)) close();
+				});
+				wrap.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') {
+						clearTimeout(openTimer);
+						clearTimeout(closeTimer);
+						panel.dataset.open = 'false';
+						stopVideo();
+					}
+				});
+			});
+		}
+
+		window.__y26InitTweetCards = initTweetCards;
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', initTweetCards);
+		} else {
+			initTweetCards();
+		}
+		document.addEventListener('astro:page-load', initTweetCards);
+	})();
+</script>
+
+<style is:global>
+	.y26-tweet-wrap {
+		white-space: nowrap;
+	}
+	.prose-content a.y26-tweet-trigger code {
+		color: inherit;
+	}
+	.y26-tweet-panel {
+		width: 380px;
+		max-width: calc(100vw - 24px);
+		padding: 12px;
+		gap: 8px;
+		white-space: normal;
+	}
+	.y26-tweet-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+	.y26-tweet-author {
+		font-family: var(--font-display);
+		font-size: 13.5px;
+		font-weight: 700;
+		color: var(--site-color-text-primary);
+		line-height: 1.25;
+	}
+	.y26-tweet-handle {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		font-weight: 400;
+		color: var(--site-color-text-tertiary);
+	}
+	.prose-content a.y26-tweet-x-link {
+		display: inline-flex;
+		align-items: center;
+		color: var(--site-color-text-tertiary);
+		text-decoration: none;
+	}
+	.prose-content a.y26-tweet-x-link:hover {
+		color: var(--site-color-text-primary);
+	}
+	.y26-tweet-caption {
+		font-family: var(--font-prose);
+		font-size: 13px;
+		line-height: 1.4;
+		color: var(--site-color-text-secondary);
+	}
+	.y26-tweet-media {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		border-radius: 8px;
+		overflow: hidden;
+		background: #0a0a0c;
+		border: 1px solid var(--site-color-border-subtle);
+	}
+	.y26-tweet-video {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		margin: 0 !important;
+	}
+	.y26-tweet-mute {
+		position: absolute;
+		right: 8px;
+		bottom: 8px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border-radius: 9999px;
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		background: rgba(15, 15, 18, 0.72);
+		color: #f4f4f5;
+		cursor: pointer;
+		transition: background 140ms ease, transform 120ms ease;
+	}
+	.y26-tweet-mute:hover {
+		background: rgba(15, 15, 18, 0.9);
+	}
+	.y26-tweet-mute:active {
+		transform: scale(0.95);
+	}
+	.y26-tweet-mute svg {
+		width: 14px;
+		height: 14px;
+	}
+	.y26-tweet-mute[data-muted='true'] .y26-ic-sound-on,
+	.y26-tweet-mute[data-muted='false'] .y26-ic-sound-off {
+		display: none;
+	}
+	.y26-tweet-footer {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 0 2px;
+	}
+	.y26-tweet-repo {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 700;
+		color: var(--site-color-text-primary);
+	}
+	.y26-tweet-links {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 6px;
+	}
+	.y26-tweet-dot {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		color: var(--site-color-text-tertiary);
+	}
+	.prose-content a.y26-tweet-meta-link {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		text-decoration: none;
+		color: var(--site-color-text-tertiary);
+	}
+	.prose-content a.y26-tweet-meta-link:hover {
+		color: var(--site-color-accent);
+	}
+</style>

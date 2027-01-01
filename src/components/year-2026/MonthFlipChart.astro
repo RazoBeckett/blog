@@ -1,0 +1,239 @@
+---
+import { monthly2026 } from './data';
+
+const maxUptime = 700;
+const maxChurn = 800;
+const maxBoots = 60;
+const chartW = 680;
+const chartH = 224;
+const padL = 38;
+const padR = 14;
+const padT = 20;
+const padB = 34;
+const innerW = chartW - padL - padR;
+const innerH = chartH - padT - padB;
+const slotW = innerW / 12;
+---
+
+<figure class="y26-card my-10 p-6 max-[720px]:p-4" data-y26-months>
+	<div class="mb-5 flex flex-wrap items-start justify-between gap-3">
+		<div>
+			<div class="font-mono text-[11px] uppercase tracking-[0.08em] text-text-tertiary">wtmp + pacman.log · monthly</div>
+			<div class="font-display text-[22px] font-bold tracking-[-0.02em] text-text-primary">August went quiet. December blew up.</div>
+		</div>
+		<div class="y26-seg" role="group" aria-label="Monthly metric">
+			<button type="button" data-m-metric="uptime" data-active="true" class="y26-seg-btn">Uptime</button>
+			<button type="button" data-m-metric="installs" data-active="false" class="y26-seg-btn">New installs</button>
+			<button type="button" data-m-metric="upgrades" data-active="false" class="y26-seg-btn">Upgrades</button>
+			<button type="button" data-m-metric="boots" data-active="false" class="y26-seg-btn">Boots</button>
+		</div>
+	</div>
+
+	<div class="overflow-x-auto">
+		<svg viewBox={`0 0 ${chartW} ${chartH}`} class="block h-auto min-w-[540px] w-full" role="img" aria-label="Dithered monthly comparison chart across 2026">
+			<defs>
+				<pattern id="y26-m-dither" width="4" height="4" patternUnits="userSpaceOnUse">
+					<rect width="4" height="4" class="y26-m-bg" />
+					<rect x="0" y="0" width="1.5" height="1.5" class="y26-m-dot" />
+					<rect x="2" y="2" width="1.5" height="1.5" class="y26-m-dot" opacity="0.55" />
+				</pattern>
+				<pattern id="y26-m-dense" width="3" height="3" patternUnits="userSpaceOnUse">
+					<rect width="3" height="3" class="y26-m-dot" />
+					<rect x="1" y="1" width="0.9" height="0.9" class="y26-m-bg" opacity="0.45" />
+				</pattern>
+			</defs>
+
+			{[0, 0.25, 0.5, 0.75, 1].map((t) => {
+				const y = padT + innerH * (1 - t);
+				return (
+					<g>
+						<line x1={padL} y1={y} x2={chartW - padR} y2={y} class="y26-grid" stroke-dasharray={t === 0 ? undefined : '2 3'} />
+						<text x={padL - 8} y={y + 3} text-anchor="end" class="y26-axis" data-grid-label={t}></text>
+					</g>
+				);
+			})}
+
+			{monthly2026.map((row, idx) => {
+				const x = padL + idx * slotW + slotW * 0.16;
+				const bw = slotW * 0.68;
+				const h = (row.uptime / maxUptime) * innerH;
+				const y = padT + innerH - h;
+				const highlight = row.month === 'Aug' || row.month === 'Dec';
+				return (
+					<g
+						class="y26-bar-group"
+						tabindex="0"
+						data-month={row.month}
+						data-uptime={row.uptime}
+						data-installs={row.installs}
+						data-upgrades={row.upgrades}
+						data-boots={row.boots}
+						data-crashes={row.crashes}
+						data-removed={row.removed}
+					>
+						<rect x={padL + idx * slotW} y={padT} width={slotW} height={innerH} fill="transparent" />
+						<rect x={x} y={y} width={bw} height={Math.max(2, h)} class="y26-bar" data-highlight={highlight ? 'true' : 'false'} />
+						<line x1={x} y1={y} x2={x + bw} y2={y} class="y26-bar-cap" />
+						<text x={x + bw / 2} y={Math.max(12, y - 6)} text-anchor="middle" class="y26-val" data-bar-val>{Math.round(row.uptime)}</text>
+						<text x={x + bw / 2} y={chartH - 12} text-anchor="middle" class="y26-axis">{row.month}</text>
+					</g>
+				);
+			})}
+		</svg>
+	</div>
+
+	<div class="y26-readout-bar flex flex-wrap items-center justify-between gap-2">
+		<div class="w-full min-h-[1.5em] font-mono text-[12px] text-text-secondary" data-m-readout>
+			Aug: 567.4h on, 12 boots, 6 upgrades, 0 new installs. Dec: 664.8h on, 18 boots, 463 upgrades, 183 new installs.
+		</div>
+	</div>
+
+	<script is:inline define:vars={{ maxUptime, maxChurn, maxBoots, padT, innerH }}>
+		(() => {
+			if (window.__y26MonthChartBound) {
+				window.__y26InitMonthChart?.();
+				return;
+			}
+			window.__y26MonthChartBound = true;
+
+			const loadTorph = () => {
+				if (!window.__y26TorphPromise) {
+					window.__y26TorphPromise = import('https://cdn.jsdelivr.net/npm/torph@0.2.0/+esm').catch(() => null);
+				}
+				return window.__y26TorphPromise;
+			};
+
+			function initMonthChart() {
+				document.querySelectorAll('[data-y26-months]').forEach((root) => {
+					if (root.dataset.bound === 'true') return;
+					root.dataset.bound = 'true';
+					const btns = root.querySelectorAll('[data-m-metric]');
+					const groups = root.querySelectorAll('.y26-bar-group');
+					const gridLabels = root.querySelectorAll('[data-grid-label]');
+					const readout = root.querySelector('[data-m-readout]');
+					if (!readout) return;
+
+					let readoutMorph = null;
+					let currentReadout = readout.textContent?.trim() || '';
+
+					loadTorph().then((mod) => {
+						if (!mod?.TextMorph) return;
+						readoutMorph = new mod.TextMorph({
+							element: readout,
+							duration: 360,
+							ease: 'cubic-bezier(0.19, 1, 0.22, 1)',
+						});
+					});
+
+					const setReadout = (text) => {
+						if (text === currentReadout) return;
+						currentReadout = text;
+						if (readoutMorph) readoutMorph.update(text);
+						else readout.textContent = text;
+					};
+
+					const cfg = {
+						uptime: { max: maxUptime, unit: 'h', key: 'uptime', label: 'Daily uptime hours' },
+						installs: { max: 200, unit: '', key: 'installs', label: 'Fresh package installs' },
+						upgrades: { max: maxChurn, unit: '', key: 'upgrades', label: 'Package upgrades' },
+						boots: { max: maxBoots, unit: '', key: 'boots', label: 'Boot sessions' },
+					};
+
+					const renderMetric = (metric) => {
+						const c = cfg[metric];
+						btns.forEach((b) => (b.dataset.active = String(b.dataset.mMetric === metric)));
+						gridLabels.forEach((gl) => {
+							const t = Number(gl.dataset.gridLabel);
+							gl.textContent = Math.round(c.max * t) + c.unit;
+						});
+						groups.forEach((g) => {
+							const val = Number(g.dataset[c.key]);
+							const bar = g.querySelector('.y26-bar');
+							const cap = g.querySelector('.y26-bar-cap');
+							const valEl = g.querySelector('[data-bar-val]');
+							const h = (val / c.max) * innerH;
+							const y = padT + innerH - h;
+							bar.setAttribute('y', y.toFixed(1));
+							bar.setAttribute('height', Math.max(2, h).toFixed(1));
+							cap.setAttribute('y1', y.toFixed(1));
+							cap.setAttribute('y2', y.toFixed(1));
+							valEl.setAttribute('y', Math.max(12, y - 6).toFixed(1));
+							valEl.textContent = metric === 'uptime' ? Math.round(val) : String(val);
+						});
+						setReadout(`${c.label}. Hover any month for the full breakdown.`);
+					};
+
+					const showMonth = (g) => {
+						const d = g.dataset;
+						setReadout(`${d.month}: ${d.uptime}h on · ${d.boots} boots (${d.crashes} crash) · ${d.upgrades} upgrades · ${d.installs} new installs · ${d.removed} removed`);
+					};
+
+					btns.forEach((b) => b.addEventListener('click', () => renderMetric(b.dataset.mMetric)));
+					groups.forEach((g) => {
+						g.addEventListener('mouseenter', () => showMonth(g));
+						g.addEventListener('focus', () => showMonth(g));
+						g.addEventListener('click', () => showMonth(g));
+					});
+
+					renderMetric('uptime');
+				});
+			}
+
+			window.__y26InitMonthChart = initMonthChart;
+			initMonthChart();
+			document.addEventListener('astro:page-load', initMonthChart);
+		})();
+	</script>
+</figure>
+
+<style>
+	@import './dither.css';
+	.y26-m-bg {
+		fill: color-mix(in srgb, var(--site-color-accent) 10%, var(--site-color-surface));
+	}
+	.y26-m-dot {
+		fill: var(--site-color-accent);
+	}
+	.y26-grid {
+		stroke: var(--site-color-border-strong);
+		stroke-width: 1;
+		opacity: 0.55;
+	}
+	.y26-axis {
+		fill: var(--site-color-text-tertiary);
+		font-family: var(--font-mono);
+		font-size: 10px;
+	}
+	.y26-val {
+		fill: var(--site-color-text-secondary);
+		font-family: var(--font-mono);
+		font-size: 9.5px;
+		font-variant-numeric: tabular-nums;
+	}
+	.y26-bar-group {
+		cursor: pointer;
+	}
+	.y26-bar-group:focus-visible {
+		outline: none;
+	}
+	.y26-bar {
+		fill: url(#y26-m-dither);
+		stroke: var(--site-color-accent);
+		stroke-width: 0.7;
+		transition: y 260ms cubic-bezier(0.2, 0.8, 0.2, 1), height 260ms cubic-bezier(0.2, 0.8, 0.2, 1), fill 150ms ease;
+	}
+	.y26-bar[data-highlight='true'] {
+		fill: url(#y26-m-dense);
+		stroke: var(--site-color-text-primary);
+		stroke-width: 1;
+	}
+	.y26-bar-cap {
+		stroke: var(--site-color-text-primary);
+		stroke-width: 2;
+		transition: y1 260ms cubic-bezier(0.2, 0.8, 0.2, 1), y2 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	.y26-bar-group:hover .y26-bar,
+	.y26-bar-group:focus-visible .y26-bar {
+		fill: var(--site-color-text-primary);
+	}
+</style>
