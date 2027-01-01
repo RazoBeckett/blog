@@ -1,0 +1,137 @@
+---
+title: "Powered On, 2026"
+description: "217 days of uptime and 7.38 billion tokens."
+pubDate: 2027-01-01
+---
+
+import YearHeatmap from '../../components/year-2026/YearHeatmap.astro';
+import DailyLoopClock from '../../components/year-2026/DailyLoopClock.astro';
+import MonthFlipChart from '../../components/year-2026/MonthFlipChart.astro';
+import TokenIceberg from '../../components/year-2026/TokenIceberg.astro';
+import InlineBrandIcons from '../../components/year-2026/InlineBrandIcons.astro';
+import PersonHoverCard from '../../components/year-2026/PersonHoverCard.astro';
+import LaptopHoverCard from '../../components/year-2026/LaptopHoverCard.astro';
+import TweetHoverCard from '../../components/year-2026/TweetHoverCard.astro';
+
+My memory is terrible. If you asked me over tea what my 2026 was about, I'd probably just tell you whatever happened this week.
+
+Funny enough, my <LaptopHoverCard /> ended the year the exact same way.
+
+On December 29, my GPU panicked and dumped 5.23 million error lines into the system log in three minutes and two seconds. It filled 3.9 GB, dropped my root disk down to 2 GB, and wiped the entire year of older journal logs off the machine. Two hard power-button presses later, all I had left to reconstruct 2026 were the boot records, the package log, my agent databases, and my [GitHub](https://github.com/razobeckett) history.
+
+When I put all of that next to the four blog posts I actually published this year, the numbers looked wild. The year underneath them felt a lot quieter.
+
+## Six months of silence
+
+If you've been reading this blog, you probably saw the curve.
+
+In February I wrote [*The Vibe Coder Manifesto*](/posts/the-vibe-coder-manifesto/). Pure adrenaline. "I AM A VIBE CODER. Coding by hand is a bottleneck." In March I wrote [*The Shitass Argument*](/posts/the-shitass-argument/) because bad tech egos drove me up a wall. On May 8, I posted [`00:01 AM`](/posts/0001-am/) without sharing it anywhere, just admitting I was lost at the end of my third year. On June 16, I cooled down and wrote [*The Narrative is Broken*](/posts/the-narrative-is-broken/), arguing that AI is useful, overhyped, and not the same thing as engineering judgment.
+
+Then I vanished from my own blog for six and a half months.
+
+My Obsidian vault tells the same story. I kept generating daily journal files from May through August and leaving them completely blank. Just templates with timestamps on them.
+
+Here's what my days actually looked like for most of the year. I wake up, watch YouTube, send some prompts to my agents. Have lunch. Nap. Wake up around 5 PM, grab tea, go back to my desk, bounce between the browser and my agents, watch more YouTube. Have dinner. Answer a few questions from whatever agent is still running. Get in bed at 11 PM, watch something relaxing until I fall asleep. Wake up and run it back.
+
+<DailyLoopClock />
+
+Most of the time I wasn't building some grand startup. I was watching tech videos about stuff I couldn't afford to touch yet. New phones, new models, early access demos. When GTA VI dropped in November, I didn't have the money for a [PS5](https://www.playstation.com/en-us/ps5/), so I watched that from the sidelines too.
+
+Meanwhile, my friends grew up. They landed internships. Some of them already have PPOs and stable jobs. I'm genuinely happy for them. They're busy now, with work and family and real schedules. They don't have much time left to hang out.
+
+And there was another change nobody warns you about when everyone starts talking about AI.
+
+Before AI, people used to call me. When something broke, when a new tool dropped, when they needed help figuring something out, they called me because they figured I'd know or I'd go dig until I found an answer.
+
+Now nobody calls. They just ask AI.
+
+I don't blame them. It's faster, it's always awake, and it doesn't make you feel like you're bothering someone. Still, losing the job of being the guy people call hits weirdly hard.
+
+Oh, and I also got shortlisted at Nvidia for a low-level system software engineer role. I bombed it. Like, impressively bad. It was a simple interview that someone calm and just being themselves could have walked through, and I froze everywhere. Even I wouldn't have hired myself that day.
+
+## The machine says I wasn't asleep
+
+If you only listened to my brain, I'd tell you I barely shipped anything meaningful in 2026 and I didn't touch DSA at all.
+
+Then I looked at the logs and GitHub.
+
+<YearHeatmap />
+
+- **5,217 hours powered on.** 217 days of uptime across 394 boots. Completely off on only 7 days all year.
+- **29 crashes.** My longest run lasted 7 days, 8 hours, and 49 minutes before dying.
+- **37,408 terminal commands.** 6,518 of them were `clear`, plus 133 times I spelled it `celar`, and 415 times I cleared an already blank screen twice in a row.
+- **Zero boots from 3 AM to 5 AM.** Across 394 boots all year, those three hours stayed completely empty. Turns out I actually sleep.
+
+August looked dead on paper if you only checked package churn: 6 upgrades and zero new installs, with terminal commands plunging from 7,444 in January to 970. Except my laptop still stayed powered on for 567.4 hours across only 12 boots. Ghost mode.
+
+<MonthFlipChart />
+
+And then there's GitHub. Over 40 repos touched in 2026. Just in the last couple weeks of December, my PRs included a linear worklist for diagram descendants, connector endpoint indexing, linear icon-store filtering, spatial pruning before eraser point mapping, an 87% lazy bundle cut, Zanzibar-style access control, and Vulkan copy reductions.
+
+That's literally data structures and algorithms. I just refused to learn them on LeetCode.
+
+I still don't like the DSA grind. I don't want to memorize tricks to pass a standard placement loop. If a real problem needs an optimization, I'll go research it, understand it, and build it because it's actually fun.
+
+At the same time, I want to be honest about why none of that feels like "shipping" in my head. Nobody is paying for any of it. It's all open source, and honestly, I struggle to put a price tag on things I feel like anyone could recreate with an agent now.
+
+Even weirder, most of the code in those PRs was written by AI. I steer, review, prompt, and argue with them, so I'm learning a ton, sure. Let me give you the real split. I know the Zanzibar-style access control stuff cold because I actually dug through it. There are other optimizations in my own merged PRs where, if you quizzed me on a whiteboard right now, I'd probably blank.
+
+Most people don't admit that part out loud. They just screenshot the green graph and call themselves a 10x engineer.
+
+## You pay in some way. I paid in time.
+
+Sometimes I look at engineers like <PersonHoverCard name="Lauren Tan" handle="poteto" avatar="/year-2026/poteto.jpg" bio="Software engineer. React Compiler core team alum, author of pstack agent skills, building Grok Bot and high-velocity agent workflows." meta="github.com/poteto · no.lol" url="https://x.com/poteto" /> or <PersonHoverCard name="Matt Pocock" handle="mattpocockuk" avatar="/year-2026/mattpocockuk.jpg" bio="I teach devs for a living. Author of Total TypeScript and AI Hero. Ex-@vercel. Used to be a voice coach." meta="totaltypescript.com · aihero.dev" url="https://x.com/mattpocockuk" /> and it's hard not to compare myself. They have years of real experience, obviously, and they've also earned the money to pay for full Anthropic and OpenAI subscriptions. I'm a broke college student. I don't earn anything yet.
+
+So how did I end up burning through **7.38 billion tokens** anyway?
+
+<TokenIceberg />
+
+Because nothing in this world is free. You pay in some way. I paid in time.
+
+I grabbed free usage wherever it showed up. [OpenCode](https://opencode.ai), [Codex](https://openai.com/codex/), [Antigravity](https://antigravity.google), whatever gave me runway. ([Claude Code](https://code.claude.com) doesn't even have a free tier.) I spent hours watching videos and distilling workflows from people who *can* afford the big plans, then turned those into my own [skills repo](https://github.com/RazoBeckett/StacKett) to squeeze every drop out of weaker or rate-limited models.
+
+And when one harness hit a wall mid-task, I didn't stop. I switched to another provider and pointed the new agent directly at the old harness's local database history so it could read what happened and pick up right where the last one died.
+
+It was janky. It cost me hours of waiting and babysitting. It also worked.
+
+## Why I walked away from my own custom rig
+
+In February, I wrote a whole manifesto saying OpenCode was the open-chassis project car and closed harnesses were Teslas with the hood welded shut.
+
+Naturally, I took my own advice too far and went deep into Pi Agent. I built custom plugins and extensions for it. A `git-interceptor`, an 18 KB `model-selector`, `background-terminals`, `subagents`, `web-tools`, a zsh wrapper, the works.
+
+Then I tried [T3 Code](https://t3.codes) and completely flipped on myself.
+
+Nothing broke in Pi. I just realized something obvious that took me ten months to accept. The AI labs built their models and their official harnesses together. Their models run best inside their own harness. Maintaining my own DIY car stopped making sense when T3 Code lets me use the official harnesses cleanly, under one roof, without hacking around logins.
+
+Pi is still great if you want something lightweight and super custom for your CLI. If you just want to get real work done, I'm picking T3 Code every time now. Funny how fast you outgrow your own manifesto.
+
+## December was an accidental A/B test
+
+Two things happened in December, and they blew the doors off my year.
+
+First, [Anomaly](https://anoma.ly) released [Blood](https://blood-lang.org). I trust that team. They're the same high-velocity engineers behind OpenCode, and I love what they build, so I jumped straight into porting stuff to it: <TweetHoverCard label="bloodwarden" href="https://github.com/RazoBeckett/bloodwarden" tweetUrl="https://x.com/RazoBeckett/status/2136795586754158806" caption="I built bloodwarden in @blood_lang" dateLabel="Dec 26, 2026" videoSrc="/year-2026/bloodwarden.mp4" posterSrc="/year-2026/bloodwarden-poster.jpg" /> (a Bitwarden-compatible backend), <TweetHoverCard label="bloodilizer" href="https://github.com/RazoBeckett/bloodilizer" tweetUrl="https://x.com/RazoBeckett/status/2136880652956156226" caption="I built bloodilizer: a music visualizer in blood vessel? in @blood_lang" dateLabel="Dec 26, 2026" videoSrc="/year-2026/bloodilizer.mp4" posterSrc="/year-2026/bloodilizer-poster.jpg" />, and even porting [NVRHI](https://github.com/SloppyBloodFork/NVRHI) into Blood because I want to make a game with it.
+
+Second, a friend gave me access to his ChatGPT Plus account for a month because he got a free trial. Suddenly I had the latest frontier models, `gpt-6.3-astra` and `gpt-6.1-sol`. I know account sharing is technically against ToS. Honestly, I don't give a fuck. What is OpenAI going to do about a student borrowing a friend's free month?
+
+The jump was stupid.
+
+In one month, my laptop hit **664.8 hours** of uptime, my highest calendar month of the year. Terminal commands jumped back to **5,016**, with December 30 alone hitting **566**, beating my busiest day in January. I installed **183** new packages. **72%** of my **271** T3 Code threads happened in December, shipping **63** pull requests.
+
+It accidentally became a clean A/B test of my entire year. From January to November, I had the ideas, the repos, and the stubbornness, fighting through rate limits and free tiers. Give me one month of real frontier models plus a new language from a team I trust, and everything catches fire at once.
+
+Literally. That's how my GPU died on December 29 and erased the logs.
+
+## Still no label
+
+If you're looking for a neat New Year's moral here, I don't have one.
+
+I'm 21. I still don't have an internship. I don't have a grand five-year roadmap, and I don't like putting labels on myself because labels feel like boxes. I'm writing this draft right after spending an hour telling my entire 2026 to an AI model.
+
+When July felt completely pointless, I seriously thought about leaving tech. What stopped me wasn't discipline or some productivity video. I'm just excited about the tech, man. Maybe I'm a prisoner of my ideas and my love for building things.
+
+I got my first real computer to mess with when I was 12. I'm 21 now. That's almost a decade. Computers are dumb, sure, but they're fast, and they let you build crazy things. It's the only thing I truly understand and the only thing that still pulls me out of bed.
+
+So yeah. Same loop tomorrow. Tea, YouTube, agents, repeat.
+
+<InlineBrandIcons />
